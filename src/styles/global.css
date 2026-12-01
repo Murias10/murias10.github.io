@@ -1,1 +1,131 @@
 @import "tailwindcss";
+
+/*
+ * Tokens del sistema RawBlock.
+ * Se vacían las paletas por defecto de Tailwind (colores, fuentes, tamaños,
+ * radios y sombras) para que solo existan los valores del diseño.
+ */
+@theme {
+  /* Colores */
+  --color-*: initial;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-sunken: #f0f0f0;
+  --color-link: #0000ff;
+  --color-success: #008000;
+  --color-warning: #ffa500;
+  --color-error: #ff0000;
+
+  /* Fuentes */
+  --font-*: initial;
+  --font-headline: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+
+  /* Tamaños de texto (h1–h3 son fluidos y van en la capa base) */
+  --text-*: initial;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.2;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-tiny: 0.75rem;
+  --text-tiny--line-height: 1.4;
+  --text-mono: 0.9375rem;
+  --text-mono--line-height: 1.5;
+  --text-chip: 0.6875rem;
+  --text-chip--line-height: 1.4;
+
+  /* Espaciado (se mantiene también la escala numérica de Tailwind) */
+  --spacing-sp-1: 4px;
+  --spacing-sp-2: 8px;
+  --spacing-sp-3: 16px;
+  --spacing-sp-4: 24px;
+  --spacing-sp-5: 40px;
+  --spacing-sp-6: 64px;
+  --spacing-sp-7: 80px;
+  --spacing-sp-8: 120px;
+
+  /* Espaciado entre letras de chips (1 px) y botones (2 px) */
+  --tracking-*: initial;
+  --tracking-chip: 1px;
+  --tracking-button: 2px;
+
+  /* Ancho máximo del contenido */
+  --container-page: 65rem;
+
+  /* Sin radios ni sombras */
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  /*
+   * Bordes: se usan border-1, border-3 y border-5 (y border-2 en chips).
+   * Tailwind v4 acepta cualquier ancho entero sin declararlo.
+   */
+}
+
+@layer base {
+  html {
+    /* Las anclas no quedan tapadas por la barra fija */
+    scroll-padding-top: 9rem;
+  }
+
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Archivo Black solo tiene peso 400: nunca negrita */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
+    font-weight: 400;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 9vw, 4rem);
+    line-height: 1;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    line-height: 1.05;
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 4vw, 2rem);
+    line-height: 1.1;
+  }
+
+  /* Foco de teclado: contorno negro, nunca azul */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Sin transiciones ni animaciones en ningún caso */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
