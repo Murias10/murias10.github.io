@@ -1,0 +1,70 @@
+---
+// Cabecera: foto, nombre (único h1), habilidad principal, frase, botones y enlaces.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../ui/Button.astro';
+import NextLink from '../NextLink.astro';
+import TextLink from '../ui/TextLink.astro';
+import { common, getDictionary, sectionOrder, type Locale } from '../../i18n';
+import { availableHref } from '../../lib/links';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const next = t.sections[sectionOrder[0]!];
+
+// La foto se usa en cuanto exista src/assets/profile.(jpg|png|webp).
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/profile.{jpg,jpeg,png,webp}', {
+  eager: true,
+});
+const photo = Object.values(photos)[0]?.default;
+---
+
+<section
+  aria-labelledby="hero-title"
+  data-section
+  class="flex flex-col gap-sp-4 border-b-5 border-ink pb-sp-5 lg:gap-sp-5 lg:pb-sp-6"
+>
+  <div class="flex flex-col gap-sp-4 sm:flex-row sm:items-center sm:gap-sp-5">
+    {
+      photo ? (
+        <Image
+          src={photo}
+          alt={t.hero.photoAlt}
+          width={224}
+          height={224}
+          loading="eager"
+          class="size-24 shrink-0 border-3 border-ink object-cover sm:size-28"
+        />
+      ) : (
+        <div class="flex size-24 shrink-0 items-center justify-center border-3 border-ink bg-sunken font-mono text-small sm:size-28">
+          {t.hero.photoPlaceholder}
+        </div>
+      )
+    }
+    <div class="flex flex-col gap-sp-2">
+      <h1 id="hero-title">{common.name}</h1>
+      <p class="font-body text-h4 font-semibold">{t.hero.role}</p>
+    </div>
+  </div>
+
+  <p class="max-w-prose">{t.hero.tagline}</p>
+
+  <div class="flex flex-col gap-sp-2 sm:flex-row sm:flex-wrap sm:gap-sp-3">
+    <Button variant="primary" href={`#${t.sections.project.id}`}>{t.hero.projectCta}</Button>
+    <Button variant="secondary" href={availableHref(t.hero.cvHref)} download>{t.hero.cvCta}</Button>
+  </div>
+
+  <ul aria-label={t.a11y.heroLinks} class="flex flex-wrap gap-x-sp-4">
+    <li><TextLink href={common.links.github.href} icon="github" rel="me">{common.links.github.label}</TextLink></li>
+    <li>
+      <TextLink href={common.links.linkedin.href} icon="linkedin" rel="me">{common.links.linkedin.label}</TextLink>
+    </li>
+    <li><TextLink href={`mailto:${common.links.email}`} icon="email">{t.hero.email}</TextLink></li>
+  </ul>
+
+  <NextLink prefix={t.nextPrefix} targetId={next.id} label={next.title} />
+</section>

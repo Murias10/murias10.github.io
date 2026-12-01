@@ -73,6 +73,8 @@ export interface Dictionary {
     role: string;
     tagline: string;
     photoAlt: string;
+    /** Marcador mientras no haya foto. */
+    photoPlaceholder: string;
     projectCta: string;
     cvCta: string;
     cvHref: string;

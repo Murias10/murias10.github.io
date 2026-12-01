@@ -3,9 +3,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
-import NextLink from './NextLink.astro';
 import Section from './Section.astro';
-import { common, getDictionary, sectionOrder, type Locale } from '../i18n';
+import Hero from './sections/Hero.astro';
+import { getDictionary, sectionOrder, type Locale, type SectionKey } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -14,16 +14,16 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 
-// Cada sección enlaza con la siguiente; la última no.
-const sections = sectionOrder.map((key, index) => {
-  const nextKey = sectionOrder[index + 1];
+// Props de cada sección: ancla, título y enlace a la siguiente (la última no tiene).
+const sectionProps = (key: SectionKey) => {
+  const nextKey = sectionOrder[sectionOrder.indexOf(key) + 1];
   return {
-    key,
-    ...t.sections[key],
+    id: t.sections[key].id,
+    title: t.sections[key].title,
+    nextPrefix: t.nextPrefix,
     next: nextKey ? t.sections[nextKey] : undefined,
   };
-});
-const firstSection = t.sections[sectionOrder[0]!];
+};
 ---
 
 <BaseLayout lang={locale} title={t.meta.title} description={t.meta.description}>
@@ -40,21 +40,14 @@ const firstSection = t.sections[sectionOrder[0]!];
     id="main"
     class="mx-auto flex max-w-page flex-col gap-sp-6 px-sp-3 py-sp-5 lg:gap-sp-8 lg:px-sp-5 lg:py-sp-7"
   >
-    <!-- Cabecera: se completa en la fase 3 -->
-    <section
-      aria-labelledby="hero-title"
-      data-section
-      class="flex flex-col gap-sp-4 border-b-5 border-ink pb-sp-5 lg:gap-sp-5 lg:pb-sp-6"
-    >
-      <h1 id="hero-title">{common.name}</h1>
-      <NextLink prefix={t.nextPrefix} targetId={firstSection.id} label={firstSection.title} />
-    </section>
-
-    {
-      sections.map((section) => (
-        <Section id={section.id} title={section.title} nextPrefix={t.nextPrefix} next={section.next} />
-      ))
-    }
+    <Hero locale={locale} />
+    <Section {...sectionProps('about')} />
+    <Section {...sectionProps('project')} />
+    <Section {...sectionProps('otherProjects')} />
+    <Section {...sectionProps('tech')} />
+    <Section {...sectionProps('experience')} />
+    <Section {...sectionProps('education')} />
+    <Section {...sectionProps('contact')} />
   </main>
 
   <Footer locale={locale} />

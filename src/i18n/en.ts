@@ -35,6 +35,7 @@ export const en = {
     role: 'Software Engineer · Full Stack Developer',
     tagline: 'I build web applications, from the database to deployment.',
     photoAlt: 'Photo of Diego Murias Suárez',
+    photoPlaceholder: '[photo]',
     projectCta: 'View project',
     cvCta: 'Download CV',
     cvHref: '/cv/diego-murias-suarez-cv-en.pdf',

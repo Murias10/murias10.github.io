@@ -34,6 +34,7 @@ export const es = {
     role: 'Ingeniero informático del software · Desarrollador full stack',
     tagline: 'Construyo aplicaciones web, de la base de datos al despliegue.',
     photoAlt: 'Foto de Diego Murias Suárez',
+    photoPlaceholder: '[foto]',
     projectCta: 'Ver proyecto',
     cvCta: 'Descargar CV',
     cvHref: '/cv/diego-murias-suarez-cv-es.pdf',
