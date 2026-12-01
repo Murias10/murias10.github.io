@@ -1,0 +1,17 @@
+---
+// Formación: una entrada en texto plano.
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { education } = getDictionary(locale);
+---
+
+<div class="flex flex-col gap-sp-1">
+  <h3 class="font-body text-h4 font-semibold">{education.degree}</h3>
+  <p>{education.school}</p>
+  <p class="font-mono text-small">{education.years}</p>
+</div>

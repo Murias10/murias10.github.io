@@ -1,0 +1,24 @@
+---
+// Experiencia: línea de tiempo (borde izquierdo de 5 px) con una entrada.
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { experience } = getDictionary(locale);
+---
+
+<ol class="border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
+  <li class="flex flex-col gap-sp-3">
+    <div class="flex flex-col gap-sp-1">
+      <h3 class="font-body text-h4 font-semibold">{experience.role}</h3>
+      <p class="font-mono text-small">
+        {experience.company} · {experience.start} – {experience.current}
+      </p>
+    </div>
+    <p class="max-w-prose">{experience.description}</p>
+    <p class="font-mono text-small">{experience.rolesLabel}: {experience.roles}</p>
+  </li>
+</ol>
