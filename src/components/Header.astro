@@ -66,16 +66,16 @@ const navLinkClass =
       </a>
     </nav>
 
-    <!-- Móvil: menú desplegable -->
-    <details class="group order-3 w-full border-3 border-ink lg:hidden" data-nav-menu>
-      <summary
-        class="flex min-h-11 cursor-pointer list-none items-center justify-between px-sp-3 font-mono text-small uppercase tracking-chip select-none [&::-webkit-details-marker]:hidden"
-      >
-        {t.header.menu}
-        <span aria-hidden="true" class="group-open:hidden">+</span>
-        <span aria-hidden="true" class="hidden group-open:inline">−</span>
-      </summary>
-      <nav aria-label={t.a11y.mainNav}>
+    <!-- Anclas: un solo <nav>. En móvil, desplegable; desde lg, en línea. -->
+    <nav aria-label={t.a11y.mainNav} class="order-3 w-full lg:order-2 lg:w-auto">
+      <details class="group border-3 border-ink lg:hidden" data-nav-menu>
+        <summary
+          class="flex min-h-11 cursor-pointer list-none items-center justify-between px-sp-3 font-mono text-small uppercase tracking-chip select-none [&::-webkit-details-marker]:hidden"
+        >
+          {t.header.menu}
+          <span aria-hidden="true" class="group-open:hidden">+</span>
+          <span aria-hidden="true" class="hidden group-open:inline">−</span>
+        </summary>
         <ul>
           {
             navItems.map((item) => (
@@ -87,12 +87,9 @@ const navLinkClass =
             ))
           }
         </ul>
-      </nav>
-    </details>
+      </details>
 
-    <!-- Escritorio: anclas en línea -->
-    <nav aria-label={t.a11y.mainNav} class="order-2 hidden lg:block">
-      <ul class="flex items-center gap-sp-1">
+      <ul class="hidden items-center gap-sp-1 lg:flex">
         {
           navItems.map((item) => (
             <li>

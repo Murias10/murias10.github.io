@@ -52,7 +52,7 @@ const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
       <p>{project.summary}</p>
       <p class="font-mono text-small">{project.role}</p>
 
-      <TechList items={project.tags} label={project.tagsLabel} />
+      <TechList items={project.tags} />
 
       <div class="flex flex-col gap-sp-2 sm:flex-row sm:flex-wrap sm:gap-sp-3">
         <Button variant="primary" href={availableHref(project.videoHref)}>{project.videoCta}</Button>

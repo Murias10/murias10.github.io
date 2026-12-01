@@ -10,7 +10,6 @@ export const es = {
     skipLink: 'Saltar al contenido',
     mainNav: 'Navegación principal',
     languageNav: 'Idioma',
-    heroLinks: 'Enlaces de contacto',
   },
   header: {
     menu: 'Menú',
@@ -59,7 +58,6 @@ export const es = {
       'Mi TFG: una aplicación web con microservicios para planificar horarios universitarios. Importa y exporta el formato de texto heredado, sincroniza con Google Calendar y separa a administradores y profesorado con solicitudes de cambio.',
     role: 'Mi rol: análisis, desarrollo y despliegue.',
     imageAlt: '[captura de TeachingPlanner]',
-    tagsLabel: 'Tecnologías de TeachingPlanner',
     tags: ['react', 'typescript', 'nodejs', 'mariadb', 'docker', 'githubActions'],
     videoCta: 'Ver el vídeo',
     videoHref: '[URL del vídeo]',

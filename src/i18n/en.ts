@@ -11,7 +11,6 @@ export const en = {
     skipLink: 'Skip to content',
     mainNav: 'Main navigation',
     languageNav: 'Language',
-    heroLinks: 'Contact links',
   },
   header: {
     menu: 'Menu',
@@ -59,7 +58,6 @@ export const en = {
       'My final degree project: a microservices web app for planning university timetables. It imports and exports the legacy text format, synchronises with Google Calendar, and separates administrators from teaching staff through change requests.',
     role: 'My role: analysis, development and deployment.',
     imageAlt: '[TeachingPlanner screenshot]',
-    tagsLabel: 'TeachingPlanner technologies',
     tags: ['react', 'typescript', 'nodejs', 'mariadb', 'docker', 'githubActions'],
     videoCta: 'Watch the video',
     videoHref: '[video URL]',

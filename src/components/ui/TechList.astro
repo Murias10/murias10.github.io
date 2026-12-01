@@ -6,13 +6,12 @@ import { common, type TechId } from '../../i18n';
 
 interface Props {
   items: TechId[];
-  label?: string;
 }
 
-const { items, label } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<ul aria-label={label} class="flex flex-wrap gap-sp-2">
+<ul class="flex flex-wrap gap-sp-2">
   {
     items.map((id) => {
       const icon = techIcons[id];

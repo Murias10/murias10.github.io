@@ -53,7 +53,6 @@ export interface Dictionary {
     skipLink: string;
     mainNav: string;
     languageNav: string;
-    heroLinks: string;
   };
   header: {
     menu: string;
@@ -93,7 +92,6 @@ export interface Dictionary {
     summary: string;
     role: string;
     imageAlt: string;
-    tagsLabel: string;
     tags: TechId[];
     videoCta: string;
     videoHref: string;
