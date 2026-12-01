@@ -12,6 +12,11 @@ export default defineConfig({
   // Todas las URL acaban en barra (/en/) para que la canónica sea siempre la misma.
   trailingSlash: 'always',
 
+  // El CSS (unos 4 KB comprimido) va dentro del HTML: una petición menos antes de pintar.
+  build: {
+    inlineStylesheets: 'always',
+  },
+
   // Español sin prefijo en `/` e inglés en `/en/`.
   i18n: {
     defaultLocale: 'es',

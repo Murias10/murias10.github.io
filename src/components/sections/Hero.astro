@@ -28,8 +28,9 @@ const next = t.sections[sectionOrder[0]!];
         <Image
           src={photo}
           alt={t.hero.photoAlt}
-          width={224}
-          height={224}
+          width={112}
+          height={112}
+          densities={[1, 2]}
           loading="eager"
           class="size-24 shrink-0 border-3 border-ink object-cover sm:size-28"
         />
