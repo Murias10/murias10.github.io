@@ -7,7 +7,7 @@ export const common = {
   links: {
     github: { label: 'GitHub', href: 'https://github.com/murias10' },
     linkedin: { label: 'LinkedIn', href: '[URL de LinkedIn]' },
-    email: '[correo]',
+    email: 'murias101010@gmail.com',
   },
   project: {
     name: 'TeachingPlanner',

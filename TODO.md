@@ -10,7 +10,8 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] Favicon propio (se quitó el de Astro).
 
 ## Datos
-- [ ] URL de LinkedIn y correo de contacto definitivo.
+- [ ] URL de LinkedIn.
+- [x] Correo de contacto: murias101010@gmail.com.
 - [ ] Dominio propio (hasta entonces `https://murias10.github.io`).
 - [ ] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación, Autonomía).
 - [ ] Experiencia: empresa, fecha de inicio y roles.
