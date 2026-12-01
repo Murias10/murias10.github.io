@@ -1,12 +1,156 @@
 // Forma común de los textos de cada idioma. es.ts y en.ts deben cumplirla.
+// Los marcadores [...] son datos pendientes (ver TODO.md).
+
 export type Locale = 'es' | 'en';
+
+// Secciones de la página tras la cabecera, en orden.
+export type SectionKey =
+  | 'about'
+  | 'project'
+  | 'otherProjects'
+  | 'tech'
+  | 'experience'
+  | 'education'
+  | 'contact';
+
+// Tecnologías que pueden aparecer como etiqueta. Sus nombres están en common.ts.
+export type TechId =
+  | 'java'
+  | 'spring'
+  | 'nodejs'
+  | 'typescript'
+  | 'react'
+  | 'jsf'
+  | 'mariadb'
+  | 'jpa'
+  | 'docker'
+  | 'githubActions'
+  | 'playwright'
+  | 'jest'
+  | 'debian'
+  | 'linux';
+
+export interface Section {
+  /** Ancla en la URL (#id). */
+  id: string;
+  /** Título h2 de la sección. */
+  title: string;
+  /** Texto en la barra superior; si falta, la sección no aparece en ella. */
+  nav?: string;
+}
+
+export interface TitledList {
+  title: string;
+  items: string[];
+}
 
 export interface Dictionary {
   meta: {
     title: string;
     description: string;
   };
+  a11y: {
+    skipLink: string;
+    mainNav: string;
+    languageNav: string;
+    heroLinks: string;
+  };
+  header: {
+    menu: string;
+  };
+  language: {
+    /** Código visible del idioma actual (ES). */
+    current: string;
+    /** Código visible del otro idioma (EN). */
+    other: string;
+    /** Nombre accesible del enlace al otro idioma, escrito en ese idioma. */
+    otherLabel: string;
+  };
+  sections: Record<SectionKey, Section>;
+  /** Prefijo de los enlaces al siguiente paso ("Siguiente:"). */
+  nextPrefix: string;
   hero: {
-    name: string;
+    role: string;
+    tagline: string;
+    photoAlt: string;
+    projectCta: string;
+    cvCta: string;
+    cvHref: string;
+    email: string;
+  };
+  about: {
+    body: string;
+    softSkills: { title: string; proof: string }[];
+    languagesLabel: string;
+    languages: string;
+    learningLabel: string;
+    learning: string;
+  };
+  project: {
+    subtitle: string;
+    summary: string;
+    role: string;
+    imageAlt: string;
+    tagsLabel: string;
+    tags: TechId[];
+    videoCta: string;
+    videoHref: string;
+    codeCta: string;
+    demoNote: string;
+    detailsToggle: string;
+    architecture: {
+      title: string;
+      diagramLabel: string;
+      nodes: {
+        browser: string;
+        web: string;
+        gateway: string;
+        auth: string;
+        users: string;
+        planner: string;
+        usersDb: string;
+        plannerDb: string;
+      };
+      caption: string;
+    };
+    decisions: TitledList;
+    quality: TitledList;
+  };
+  otherProjects: {
+    inProgress: string;
+    codeLabel: string;
+    items: {
+      name: string;
+      description: string;
+      tags: TechId[];
+      /** Sin repositorio, no se muestra el enlace al código. */
+      codeHref?: string;
+      inProgress: boolean;
+    }[];
+  };
+  tech: {
+    categories: { name: string; items: TechId[] }[];
+  };
+  experience: {
+    role: string;
+    company: string;
+    start: string;
+    current: string;
+    description: string;
+    rolesLabel: string;
+    roles: string;
+  };
+  education: {
+    degree: string;
+    school: string;
+    years: string;
+  };
+  contact: {
+    emailLabel: string;
+    cvCta: string;
+  };
+  footer: {
+    updated: string;
+    backToTop: string;
   };
 }

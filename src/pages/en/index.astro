@@ -1,13 +1,13 @@
 ---
 // Página principal en inglés (/en/).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getDictionary } from '../../i18n';
+import { common, getDictionary } from '../../i18n';
 
 const t = getDictionary('en');
 ---
 
 <BaseLayout lang="en" title={t.meta.title} description={t.meta.description}>
   <main>
-    <h1>{t.hero.name}</h1>
+    <h1>{common.name}</h1>
   </main>
 </BaseLayout>
