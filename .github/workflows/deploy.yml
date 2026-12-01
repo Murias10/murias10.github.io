@@ -1,0 +1,44 @@
+# Compila el sitio con Astro y lo publica en GitHub Pages.
+name: Despliegue en GitHub Pages
+
+on:
+  # Cada push a main publica la web.
+  push:
+    branches: [main]
+  # Permite lanzarlo a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+# Permisos mínimos para publicar en Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos despliegues seguidos, se cancela el anterior.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      # Instala dependencias, ejecuta `npm run build` y sube dist/ como artefacto de Pages.
+      - name: Compilar con Astro
+        uses: withastro/action@v6
+        with:
+          node-version: 26
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
