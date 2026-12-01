@@ -1,0 +1,25 @@
+---
+// Contenedor de sección: ancla, título h2, contenido y enlace al siguiente paso.
+import NextLink from './NextLink.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  nextPrefix: string;
+  next?: { id: string; title: string };
+}
+
+const { id, title, nextPrefix, next } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  data-section
+  class="flex flex-col gap-sp-4 border-b-3 border-ink pb-sp-5 lg:gap-sp-5 lg:pb-sp-6"
+>
+  <h2 id={headingId}>{title}</h2>
+  <slot />
+  {next && <NextLink prefix={nextPrefix} targetId={next.id} label={next.title} />}
+</section>

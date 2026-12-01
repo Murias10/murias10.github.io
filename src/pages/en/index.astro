@@ -1,13 +1,6 @@
 ---
 // Página principal en inglés (/en/).
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { common, getDictionary } from '../../i18n';
-
-const t = getDictionary('en');
+import HomePage from '../../components/HomePage.astro';
 ---
 
-<BaseLayout lang="en" title={t.meta.title} description={t.meta.description}>
-  <main>
-    <h1>{common.name}</h1>
-  </main>
-</BaseLayout>
+<HomePage locale="en" />

@@ -1,0 +1,19 @@
+---
+// Enlace al siguiente paso con el que termina cada sección.
+interface Props {
+  prefix: string;
+  targetId: string;
+  label: string;
+}
+
+const { prefix, targetId, label } = Astro.props;
+---
+
+<p>
+  <a
+    href={`#${targetId}`}
+    class="inline-flex min-h-11 items-center font-mono text-small underline underline-offset-4 hover:text-link"
+  >
+    {prefix}&nbsp;{label}<span aria-hidden="true">&nbsp;↓</span>
+  </a>
+</p>
