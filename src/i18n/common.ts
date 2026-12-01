@@ -6,7 +6,7 @@ export const common = {
   brand: 'Diego Murias',
   links: {
     github: { label: 'GitHub', href: 'https://github.com/murias10' },
-    linkedin: { label: 'LinkedIn', href: '[URL de LinkedIn]' },
+    linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/diego-murias-su%C3%A1rez-48b339370/' },
     email: 'murias101010@gmail.com',
   },
   project: {
