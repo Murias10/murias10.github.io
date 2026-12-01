@@ -21,6 +21,9 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] Hacer público el repositorio TeachingPlanner (revisar antes correos y contraseña de `init-data.sql`, también en el historial).
 - [ ] Texto de "Sobre mí" (3 líneas) y revisión del inglés.
 
+## SEO
+- [ ] Dar de alta el sitio en Google Search Console y enviar el sitemap (mejor cuando haya dominio propio).
+
 ## Decisiones
 - [ ] Primera persona o tono neutro en los textos del proyecto (los textos actuales van en primera persona).
 - [ ] Objetivo de búsqueda (solo España o internacional): decide si el inglés sale a la vez o más tarde.
