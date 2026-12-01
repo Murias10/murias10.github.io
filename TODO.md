@@ -24,6 +24,9 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 ## SEO
 - [ ] Dar de alta el sitio en Google Search Console y enviar el sitemap (mejor cuando haya dominio propio).
 
+## Mantenimiento
+- [ ] Actualizar `satori` a 0.64.x a partir de mediados de diciembre de 2026 (corrige un aviso moderado de `npm audit`; solo afecta a la compilación).
+
 ## Decisiones
 - [x] Página 404: página propia bilingüe con enlaces, sin redirección.
 - [ ] Primera persona o tono neutro en los textos del proyecto (los textos actuales van en primera persona).
