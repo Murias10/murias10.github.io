@@ -38,7 +38,7 @@ const locales = Object.keys(localePaths) as Locale[];
     {locales.map((locale) => <link rel="alternate" hreflang={hreflangs[locale]} href={urlFor(locale)} />)}
     <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
   </head>
-  <body>
+  <body id="top">
     <slot />
   </body>
 </html>

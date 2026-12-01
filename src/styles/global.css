@@ -71,10 +71,10 @@
 @layer base {
   html {
     /* Las anclas no quedan tapadas por la barra fija */
-    scroll-padding-top: 9rem;
+    scroll-padding-top: 8rem;
   }
 
-  @media (width >= 48rem) {
+  @media (width >= 64rem) {
     html {
       scroll-padding-top: 5.5rem;
     }

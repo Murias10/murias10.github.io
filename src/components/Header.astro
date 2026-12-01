@@ -1,0 +1,149 @@
+---
+// Barra superior fija: nombre, anclas de sección y enlace al otro idioma.
+// En móvil las anclas van en un desplegable <details>; desde lg, en línea.
+import {
+  common,
+  getDictionary,
+  hreflangs,
+  localePaths,
+  otherLocale,
+  sectionOrder,
+  type Locale,
+} from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const other = otherLocale(locale);
+
+// Solo las secciones con texto de navegación aparecen en la barra.
+const navItems = sectionOrder.flatMap((key) => {
+  const { id, nav } = t.sections[key];
+  return nav ? [{ id, label: nav }] : [];
+});
+
+const navLinkClass =
+  'inline-flex min-h-11 items-center px-sp-2 font-mono text-small uppercase hover:underline underline-offset-4 aria-[current=location]:bg-ink aria-[current=location]:text-paper aria-[current=location]:no-underline';
+---
+
+<header class="sticky top-0 z-40 border-b-3 border-ink bg-paper">
+  <div
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-sp-2 px-sp-3 py-sp-2 lg:flex-nowrap lg:gap-sp-4 lg:px-sp-5"
+  >
+    <a
+      href="#top"
+      class="order-1 inline-flex min-h-11 items-center font-body text-h4 font-semibold uppercase tracking-chip whitespace-nowrap hover:underline underline-offset-4"
+    >
+      {common.brand}
+    </a>
+
+    <!-- Idioma: el actual marcado y el otro como enlace a su URL -->
+    <nav
+      aria-label={t.a11y.languageNav}
+      class="order-2 flex items-center gap-sp-1 font-mono text-small uppercase lg:order-3"
+    >
+      <span class="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-sp-2 text-paper">
+        {t.language.current}
+      </span>
+      <span aria-hidden="true">|</span>
+      <a
+        href={localePaths[other]}
+        hreflang={hreflangs[other]}
+        lang={hreflangs[other]}
+        class="inline-flex min-h-11 items-center border-2 border-transparent px-sp-2 underline underline-offset-4 hover:text-link"
+      >
+        {t.language.other}<span class="sr-only"> — {t.language.otherLabel}</span>
+      </a>
+    </nav>
+
+    <!-- Móvil: menú desplegable -->
+    <details class="group order-3 w-full border-3 border-ink lg:hidden" data-nav-menu>
+      <summary
+        class="flex min-h-11 cursor-pointer list-none items-center justify-between px-sp-3 font-mono text-small uppercase tracking-chip select-none [&::-webkit-details-marker]:hidden"
+      >
+        {t.header.menu}
+        <span aria-hidden="true" class="group-open:hidden">+</span>
+        <span aria-hidden="true" class="hidden group-open:inline">−</span>
+      </summary>
+      <nav aria-label={t.a11y.mainNav}>
+        <ul>
+          {
+            navItems.map((item) => (
+              <li class="border-t-3 border-ink">
+                <a href={`#${item.id}`} data-nav-link class={`${navLinkClass} w-full px-sp-3`}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </details>
+
+    <!-- Escritorio: anclas en línea -->
+    <nav aria-label={t.a11y.mainNav} class="order-2 hidden lg:block">
+      <ul class="flex items-center gap-sp-1">
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={`#${item.id}`} data-nav-link class={navLinkClass}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Único script del sitio.
+
+  // 1. Cierra el menú móvil al elegir un ancla.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-nav-menu]');
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.open = false;
+    });
+  });
+
+  // 2. Marca en la barra la sección que se está leyendo.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+
+  const setActive = (id: string) => {
+    for (const link of links) {
+      if (id !== '' && link.hash === `#${id}`) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  };
+
+  // Una franja estrecha a media pantalla decide qué sección está activa.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sections.forEach((section) => observer.observe(section));
+
+  // Al llegar al final, la última sección puede no alcanzar la franja.
+  window.addEventListener(
+    'scroll',
+    () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+      const last = sections.at(-1);
+      if (atBottom && last) setActive(last.id);
+    },
+    { passive: true },
+  );
+</script>
