@@ -1,0 +1,23 @@
+---
+// Tecnologías: una tarjeta por categoría con sus etiquetas (12 en total).
+import TechList from '../ui/TechList.astro';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { tech } = getDictionary(locale);
+---
+
+<ul class="grid gap-sp-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-sp-4">
+  {
+    tech.categories.map((category) => (
+      <li class="flex flex-col gap-sp-3 border-3 border-ink p-sp-3 lg:p-sp-4">
+        <h3 class="border-b-3 border-ink pb-sp-1 text-small uppercase tracking-chip">{category.name}</h3>
+        <TechList items={category.items} />
+      </li>
+    ))
+  }
+</ul>
