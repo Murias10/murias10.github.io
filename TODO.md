@@ -7,6 +7,7 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] CV en PDF, versiones ES y EN.
 - [ ] Capturas de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales).
 - [ ] Vídeo de la demo: dónde alojarlo y su URL.
+- [ ] Favicon propio (se quitó el de Astro).
 
 ## Datos
 - [ ] URL de LinkedIn y correo de contacto definitivo.
