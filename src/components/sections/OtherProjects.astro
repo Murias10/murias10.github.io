@@ -1,0 +1,38 @@
+---
+// Otros proyectos: filas compactas con nombre, una línea, hasta 3 etiquetas,
+// insignia "En curso" si procede y enlace al código si hay repositorio.
+import StatusChip from '../ui/StatusChip.astro';
+import TechList from '../ui/TechList.astro';
+import TextLink from '../ui/TextLink.astro';
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { otherProjects } = getDictionary(locale);
+---
+
+<ul class="border-t-3 border-ink">
+  {
+    otherProjects.items.map((item) => (
+      <li class="flex flex-col gap-sp-2 border-b-3 border-ink py-sp-3 lg:flex-row lg:items-center lg:justify-between lg:gap-sp-4 lg:py-sp-4">
+        <div class="flex flex-col gap-sp-1">
+          <div class="flex flex-wrap items-center gap-sp-2">
+            <h3 class="font-body text-h4 font-semibold">{item.name}</h3>
+            {item.inProgress && <StatusChip>{otherProjects.inProgress}</StatusChip>}
+          </div>
+          <p class="text-small">{item.description}</p>
+        </div>
+
+        {(item.tags.length > 0 || item.codeHref) && (
+          <div class="flex shrink-0 flex-wrap items-center gap-sp-3">
+            {item.tags.length > 0 && <TechList items={item.tags.slice(0, 3)} />}
+            {item.codeHref && <TextLink href={item.codeHref}>{otherProjects.codeLabel}</TextLink>}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>
