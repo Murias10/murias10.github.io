@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
+import PersonJsonLd from './PersonJsonLd.astro';
 import Section from './Section.astro';
 import About from './sections/About.astro';
 import Contact from './sections/Contact.astro';
@@ -34,6 +35,8 @@ const sectionProps = (key: SectionKey) => {
 ---
 
 <BaseLayout lang={locale} title={t.meta.title} description={t.meta.description}>
+  <PersonJsonLd slot="head" locale={locale} />
+
   <a
     href="#main"
     class="sr-only bg-ink px-sp-3 py-sp-2 font-mono text-small text-paper focus:not-sr-only focus:fixed focus:top-sp-2 focus:left-sp-2 focus:z-50"

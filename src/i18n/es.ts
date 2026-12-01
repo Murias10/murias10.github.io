@@ -137,6 +137,7 @@ export const es = {
     roles: '[...]',
   },
   education: {
+    institution: 'Universidad de Oviedo',
     degree: 'Grado en Ingeniería Informática del Software',
     school: 'Universidad de Oviedo · Escuela de Ingeniería Informática',
     years: '[años]',

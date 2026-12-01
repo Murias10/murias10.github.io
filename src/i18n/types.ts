@@ -143,6 +143,8 @@ export interface Dictionary {
     roles: string;
   };
   education: {
+    /** Nombre de la universidad (para los datos estructurados). */
+    institution: string;
     degree: string;
     school: string;
     years: string;

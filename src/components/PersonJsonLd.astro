@@ -1,0 +1,39 @@
+---
+// Datos estructurados Person (schema.org, JSON-LD): le dicen a Google quién es el autor
+// y relacionan la web con GitHub y LinkedIn. Sin correo (ya está visible en la página).
+import { getImage } from 'astro:assets';
+import { common, getDictionary, localePaths, type Locale } from '../i18n';
+import { profilePhoto } from '../lib/images';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const site = Astro.site;
+
+const photoUrl = profilePhoto
+  ? new URL((await getImage({ src: profilePhoto, width: 400, height: 400, format: 'jpg' })).src, site).href
+  : undefined;
+
+const knowsAbout = [...new Set(t.tech.categories.flatMap((category) => category.items))].map(
+  (id) => common.tech[id],
+);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#person', site).href,
+  name: common.name,
+  url: new URL(localePaths[locale], site).href,
+  jobTitle: t.hero.role,
+  description: t.meta.description,
+  ...(photoUrl && { image: photoUrl }),
+  sameAs: [common.links.github.href, common.links.linkedin.href],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: t.education.institution },
+  knowsAbout,
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
