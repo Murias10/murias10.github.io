@@ -1,0 +1,37 @@
+---
+// Botón Primary o Secondary de RawBlock, como enlace.
+// Sin href (dato pendiente) se muestra en estado Disabled y no es pulsable.
+interface Props {
+  variant: 'primary' | 'secondary';
+  href?: string | undefined;
+  download?: boolean;
+  class?: string;
+}
+
+const { variant, href, download = false, class: className } = Astro.props;
+
+const base =
+  'inline-flex min-h-11 w-full items-center justify-center border-3 px-sp-4 py-2.5 text-center font-body text-small uppercase tracking-button sm:w-auto';
+
+// Hover: inversión completa. Active: borde de 5 px simulado con sombra interior (sin mover nada).
+const variants = {
+  primary:
+    'border-ink bg-ink text-paper hover:bg-paper hover:text-ink active:bg-ink active:text-paper active:shadow-[inset_0_0_0_2px_var(--color-ink)]',
+  secondary:
+    'border-ink bg-paper text-ink hover:bg-ink hover:text-paper active:shadow-[inset_0_0_0_2px_var(--color-ink)]',
+};
+
+const disabled = 'cursor-not-allowed border-line-disabled bg-sunken text-muted';
+---
+
+{
+  href ? (
+    <a href={href} download={download || undefined} class:list={[base, variants[variant], className]}>
+      <slot />
+    </a>
+  ) : (
+    <span aria-disabled="true" class:list={[base, disabled, className]}>
+      <slot />
+    </span>
+  )
+}

@@ -36,7 +36,7 @@ export const es = {
     photoAlt: 'Foto de Diego Murias Suárez',
     projectCta: 'Ver proyecto',
     cvCta: 'Descargar CV',
-    cvHref: '[CV en PDF, ES]',
+    cvHref: '/cv/diego-murias-suarez-cv-es.pdf',
     email: 'Correo',
   },
   about: {
@@ -141,7 +141,6 @@ export const es = {
     years: '[años]',
   },
   contact: {
-    emailLabel: 'Escríbeme',
     cvCta: 'Descargar CV',
   },
   footer: {

@@ -11,6 +11,9 @@
   --color-ink: #000000;
   --color-paper: #ffffff;
   --color-sunken: #f0f0f0;
+  /* Estado Disabled: texto terciario y borde gris */
+  --color-muted: #666666;
+  --color-line-disabled: #cccccc;
   --color-link: #0000ff;
   --color-success: #008000;
   --color-warning: #ffa500;

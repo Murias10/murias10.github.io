@@ -146,7 +146,6 @@ export interface Dictionary {
     years: string;
   };
   contact: {
-    emailLabel: string;
     cvCta: string;
   };
   footer: {
