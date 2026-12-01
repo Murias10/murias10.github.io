@@ -3,9 +3,9 @@
 Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadores `[...]`.
 
 ## Material
-- [ ] Foto de perfil (cuadrada, 1:1).
-- [ ] CV en PDF, versiones ES y EN: guardarlos como `public/cv/diego-murias-suarez-cv-es.pdf` y `public/cv/diego-murias-suarez-cv-en.pdf`. Los botones se activan solos al compilar.
-- [ ] Capturas de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales).
+- [ ] Foto de perfil (cuadrada, 1:1): sustituir el ejemplo `src/assets/profile.jpg` por la real.
+- [ ] CV en PDF, versiones ES y EN: sustituir los ejemplos de `public/cv/diego-murias-suarez-cv-es.pdf` y `public/cv/diego-murias-suarez-cv-en.pdf`. Los botones ya funcionan.
+- [ ] Captura de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales): guardarla como `src/assets/teachingplanner.png` (o .jpg/.webp).
 - [ ] Vídeo de la demo: dónde alojarlo y su URL.
 - [ ] Favicon propio (se quitó el de Astro).
 
@@ -17,9 +17,11 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] Experiencia: empresa, fecha de inicio y roles.
 - [ ] Formación: años del grado.
 - [ ] Segundo proyecto de "Otros proyectos".
+- [ ] Idiomas y nivel, y "Ahora estoy aprendiendo".
+- [ ] Hacer público el repositorio TeachingPlanner (revisar antes correos y contraseña de `init-data.sql`, también en el historial).
 - [ ] Texto de "Sobre mí" (3 líneas) y revisión del inglés.
 
 ## Decisiones
 - [ ] Primera persona o tono neutro en los textos del proyecto (los textos actuales van en primera persona).
 - [ ] Objetivo de búsqueda (solo España o internacional): decide si el inglés sale a la vez o más tarde.
-- [ ] Confirmar la fila del home lab en "Otros proyectos" antes de publicarla.
+- [x] Fila del home lab confirmada (sin repositorio).
