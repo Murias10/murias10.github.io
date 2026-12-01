@@ -143,6 +143,11 @@ export const es = {
   contact: {
     cvCta: 'Descargar CV',
   },
+  notFound: {
+    title: 'Página no encontrada',
+    message: 'Esta dirección no existe o ha cambiado.',
+    homeLink: 'Ir a la página principal',
+  },
   footer: {
     updated: 'Actualizado en',
     backToTop: 'Volver arriba',

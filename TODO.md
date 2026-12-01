@@ -25,7 +25,7 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] Dar de alta el sitio en Google Search Console y enviar el sitemap (mejor cuando haya dominio propio).
 
 ## Decisiones
-- [ ] Página 404: decidir el comportamiento (redirigir o página propia). Hay una versión con redirección guardada aparte, sin publicar.
+- [x] Página 404: página propia bilingüe con enlaces, sin redirección.
 - [ ] Primera persona o tono neutro en los textos del proyecto (los textos actuales van en primera persona).
 - [ ] Objetivo de búsqueda (solo España o internacional): decide si el inglés sale a la vez o más tarde.
 - [x] Fila del home lab confirmada (sin repositorio).

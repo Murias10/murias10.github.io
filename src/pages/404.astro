@@ -1,0 +1,49 @@
+---
+// Página 404: GitHub Pages la sirve para cualquier URL que no exista.
+// Mensaje en los dos idiomas y un enlace a la página principal de cada uno.
+// Sin redirección ni JavaScript. No se indexa.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { common, getDictionary, localePaths, type Locale } from '../i18n';
+
+const locales: Locale[] = ['es', 'en'];
+const es = getDictionary('es');
+---
+
+<BaseLayout lang="es" title={`${es.notFound.title} · ${common.name}`} description={es.notFound.message} noindex>
+  <main class="mx-auto flex max-w-page flex-col gap-sp-5 px-sp-3 py-sp-6 lg:px-sp-5 lg:py-sp-8">
+    <a
+      href={localePaths.es}
+      class="group/brand inline-flex min-h-11 items-center gap-sp-2 self-start font-body text-h4 font-semibold uppercase tracking-chip"
+    >
+      <span
+        aria-hidden="true"
+        class="inline-flex size-9 shrink-0 items-center justify-center bg-ink font-headline text-small font-normal tracking-normal text-paper"
+      >
+        {common.monogram}
+      </span>
+      <span class="underline-offset-4 group-hover/brand:underline">{common.brand}</span>
+    </a>
+
+    {
+      locales.map((locale, index) => {
+        const t = getDictionary(locale);
+        const Heading = index === 0 ? 'h1' : 'h2';
+        return (
+          <section lang={locale} class="flex flex-col gap-sp-3 border-t-3 border-ink pt-sp-4">
+            <Heading>{t.notFound.title}</Heading>
+            <p>{t.notFound.message}</p>
+            <p>
+              <a
+                href={localePaths[locale]}
+                class="inline-flex min-h-11 items-center font-mono text-small underline underline-offset-4 hover:text-link"
+              >
+                {t.notFound.homeLink}
+                <span aria-hidden="true">&nbsp;→</span>
+              </a>
+            </p>
+          </section>
+        );
+      })
+    }
+  </main>
+</BaseLayout>

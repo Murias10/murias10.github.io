@@ -150,6 +150,11 @@ export interface Dictionary {
   contact: {
     cvCta: string;
   };
+  notFound: {
+    title: string;
+    message: string;
+    homeLink: string;
+  };
   footer: {
     updated: string;
     backToTop: string;

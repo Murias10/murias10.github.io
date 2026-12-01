@@ -143,6 +143,11 @@ export const en = {
   contact: {
     cvCta: 'Download CV',
   },
+  notFound: {
+    title: 'Page not found',
+    message: 'This address does not exist or has changed.',
+    homeLink: 'Go to the home page',
+  },
   footer: {
     updated: 'Updated',
     backToTop: 'Back to top',
