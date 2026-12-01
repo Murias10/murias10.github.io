@@ -11,19 +11,25 @@ import '../styles/global.css';
 // URL final de la fuente del título, para precargarla.
 import headlineFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 
-import { hreflangs, localePaths, type Locale } from '../i18n';
+import { common, hreflangs, localePaths, ogLocales, type Locale } from '../i18n';
 
 interface Props {
   lang: Locale;
   title: string;
   description: string;
+  /** Página que no debe indexarse (404): sin canónica, hreflang ni Open Graph. */
+  noindex?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 
 // URL absoluta de la versión de cada idioma (site viene de astro.config.mjs).
 const urlFor = (locale: Locale) => new URL(localePaths[locale], Astro.site).href;
 const locales = Object.keys(localePaths) as Locale[];
+const otherLocales = locales.filter((locale) => locale !== lang);
+
+// Imagen para la vista previa al compartir (generada en src/pages/og/).
+const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -36,9 +42,37 @@ const locales = Object.keys(localePaths) as Locale[];
     <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={urlFor(lang)} />
-    {locales.map((locale) => <link rel="alternate" hreflang={hreflangs[locale]} href={urlFor(locale)} />)}
-    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={urlFor(lang)} />
+          {locales.map((locale) => (
+            <link rel="alternate" hreflang={hreflangs[locale]} href={urlFor(locale)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+
+          <!-- Open Graph: vista previa al compartir el enlace (LinkedIn, WhatsApp, Slack…) -->
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={common.name} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={urlFor(lang)} />
+          <meta property="og:locale" content={ogLocales[lang]} />
+          {otherLocales.map((locale) => (
+            <meta property="og:locale:alternate" content={ogLocales[locale]} />
+          ))}
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={title} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <slot name="head" />
   </head>
   <body id="top">
     <slot />

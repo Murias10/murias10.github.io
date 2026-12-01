@@ -17,6 +17,12 @@ export const hreflangs: Record<Locale, string> = {
   en: 'en',
 };
 
+// Código de idioma y región para Open Graph.
+export const ogLocales: Record<Locale, string> = {
+  es: 'es_ES',
+  en: 'en_US',
+};
+
 // Orden de las secciones tras la cabecera.
 export const sectionOrder: SectionKey[] = [
   'about',
