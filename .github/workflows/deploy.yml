@@ -2,10 +2,7 @@
 name: Despliegue en GitHub Pages
 
 on:
-  # Cada push a main publica la web.
-  push:
-    branches: [main]
-  # Permite lanzarlo a mano desde la pestaña Actions.
+  # Solo se publica a mano: pestaña Actions → Run workflow, o `gh workflow run deploy.yml`.
   workflow_dispatch:
 
 # Permisos mínimos para publicar en Pages.
