@@ -1,0 +1,50 @@
+---
+// Mini diagrama de arquitectura en HTML/CSS: cajas con texto real y líneas finas.
+// Flujo de arriba abajo: navegador → web → gateway → tres servicios → dos bases de datos.
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { architecture } = getDictionary(locale).project;
+const n = architecture.nodes;
+
+const box = 'border-1 border-ink bg-paper px-0.5 py-0.5 text-center break-words';
+const line = 'mx-auto h-sp-3 w-px bg-ink';
+---
+
+<div role="img" aria-label={architecture.diagramLabel} class="flex flex-col font-mono text-chip">
+  <div class={`${box} mx-auto`}>{n.browser}</div>
+  <div class={line}></div>
+  <div class={`${box} mx-auto`}>{n.web}</div>
+  <div class={line}></div>
+  <div class={`${box} mx-auto bg-sunken`}>{n.gateway}</div>
+  <div class={line}></div>
+
+  <!-- Reparto a los tres servicios: línea horizontal de centro a centro -->
+  <div class="relative grid grid-cols-3 gap-sp-1">
+    <div class="absolute top-0 right-[16.67%] left-[16.67%] h-px bg-ink"></div>
+    {
+      [n.auth, n.users, n.planner].map((service) => (
+        <div class="flex flex-col">
+          <div class={line} />
+          <div class={box}>{service}</div>
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Bases de datos: usuarios bajo Auth y Usuarios; planificador bajo Planificador -->
+  <div class="grid grid-cols-3 gap-sp-1">
+    <div class="col-span-2 flex flex-col">
+      <div class={line}></div>
+      <div class={box}>{n.usersDb}</div>
+    </div>
+    <div class="flex flex-col">
+      <div class={line}></div>
+      <div class={box}>{n.plannerDb}</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,103 @@
+---
+// Proyecto destacado: tarjeta Elevated (borde 5 px) con captura, resumen, etiquetas,
+// botones, nota de la demo y panel desplegable de detalles.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ArchitectureDiagram from './ArchitectureDiagram.astro';
+import Button from '../ui/Button.astro';
+import TechList from '../ui/TechList.astro';
+import { common, getDictionary, type Locale } from '../../i18n';
+import { availableHref } from '../../lib/links';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { project } = getDictionary(locale);
+
+// La captura se usa en cuanto exista src/assets/teachingplanner.(jpg|png|webp), en 16:10.
+const screenshots = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/teachingplanner.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const screenshot = Object.values(screenshots)[0]?.default;
+
+const detailColumns = [project.decisions, project.quality];
+const columnClass =
+  'flex flex-col gap-sp-2 border-t-3 border-ink p-sp-3 first:border-t-0 lg:border-t-0 lg:border-l-3 lg:p-sp-4 lg:first:border-l-0';
+const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
+---
+
+<article aria-labelledby="featured-project-title" class="border-5 border-ink">
+  <div class="grid gap-sp-4 p-sp-3 lg:grid-cols-12 lg:items-start lg:gap-sp-5 lg:p-sp-5">
+    <figure class="lg:col-span-5">
+      {
+        screenshot ? (
+          <Image
+            src={screenshot}
+            alt={project.imageAlt}
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 64rem) 400px, 100vw"
+            loading="lazy"
+            class="aspect-[16/10] w-full border-3 border-ink object-cover"
+          />
+        ) : (
+          <div class="flex aspect-[16/10] w-full items-center justify-center border-3 border-ink bg-sunken p-sp-2 text-center font-mono text-small">
+            {project.imageAlt}
+          </div>
+        )
+      }
+    </figure>
+
+    <div class="flex min-w-0 flex-col gap-sp-4 lg:col-span-7">
+      <div class="flex flex-col gap-sp-2">
+        <h3 id="featured-project-title">{common.project.name}</h3>
+        <p class="font-body text-h4 font-semibold">{project.subtitle}</p>
+      </div>
+
+      <p>{project.summary}</p>
+      <p class="font-mono text-small">{project.role}</p>
+
+      <TechList items={project.tags} label={project.tagsLabel} />
+
+      <div class="flex flex-col gap-sp-2 sm:flex-row sm:flex-wrap sm:gap-sp-3">
+        <Button variant="primary" href={availableHref(project.videoHref)}>{project.videoCta}</Button>
+        <Button variant="secondary" href={common.project.codeHref}>{project.codeCta}</Button>
+      </div>
+
+      <p class="text-small">{project.demoNote}</p>
+    </div>
+  </div>
+
+  <details class="group border-t-5 border-ink">
+    <summary
+      class="flex min-h-11 cursor-pointer list-none items-center gap-sp-2 px-sp-3 underline underline-offset-4 select-none hover:text-link lg:px-sp-5 [&::-webkit-details-marker]:hidden"
+    >
+      {project.detailsToggle}
+      <span aria-hidden="true" class="group-open:hidden">+</span>
+      <span aria-hidden="true" class="hidden group-open:inline">−</span>
+    </summary>
+
+    <div class="grid border-t-3 border-ink lg:grid-cols-[4fr_3fr_3fr]">
+      <div class={columnClass}>
+        <h4 class={columnTitleClass}>{project.architecture.title}</h4>
+        <ArchitectureDiagram locale={locale} />
+        <p class="font-mono text-small">{project.architecture.caption}</p>
+      </div>
+
+      {
+        detailColumns.map((column) => (
+          <div class={columnClass}>
+            <h4 class={columnTitleClass}>{column.title}</h4>
+            <ul class="flex flex-col gap-sp-1 text-small">
+              {column.items.map((item) => (
+                <li class="before:mr-sp-1 before:content-['—']">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </details>
+</article>
