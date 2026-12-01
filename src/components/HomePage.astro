@@ -5,8 +5,13 @@ import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Section from './Section.astro';
 import About from './sections/About.astro';
+import Contact from './sections/Contact.astro';
+import Education from './sections/Education.astro';
+import Experience from './sections/Experience.astro';
 import FeaturedProject from './sections/FeaturedProject.astro';
 import Hero from './sections/Hero.astro';
+import OtherProjects from './sections/OtherProjects.astro';
+import Technologies from './sections/Technologies.astro';
 import { getDictionary, sectionOrder, type Locale, type SectionKey } from '../i18n';
 
 interface Props {
@@ -49,11 +54,21 @@ const sectionProps = (key: SectionKey) => {
     <Section {...sectionProps('project')}>
       <FeaturedProject locale={locale} />
     </Section>
-    <Section {...sectionProps('otherProjects')} />
-    <Section {...sectionProps('tech')} />
-    <Section {...sectionProps('experience')} />
-    <Section {...sectionProps('education')} />
-    <Section {...sectionProps('contact')} />
+    <Section {...sectionProps('otherProjects')}>
+      <OtherProjects locale={locale} />
+    </Section>
+    <Section {...sectionProps('tech')}>
+      <Technologies locale={locale} />
+    </Section>
+    <Section {...sectionProps('experience')}>
+      <Experience locale={locale} />
+    </Section>
+    <Section {...sectionProps('education')}>
+      <Education locale={locale} />
+    </Section>
+    <Section {...sectionProps('contact')} variant="boxed">
+      <Contact locale={locale} />
+    </Section>
   </main>
 
   <Footer locale={locale} />

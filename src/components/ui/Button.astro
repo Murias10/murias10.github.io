@@ -5,13 +5,16 @@ interface Props {
   variant: 'primary' | 'secondary';
   href?: string | undefined;
   download?: boolean;
+  /** Texto tal cual, sin mayúsculas ni espaciado extra (por ejemplo, un correo). */
+  plainText?: boolean;
   class?: string;
 }
 
-const { variant, href, download = false, class: className } = Astro.props;
+const { variant, href, download = false, plainText = false, class: className } = Astro.props;
 
 const base =
-  'inline-flex min-h-11 w-full items-center justify-center border-3 px-sp-4 py-2.5 text-center font-body text-small uppercase tracking-button sm:w-auto';
+  'inline-flex min-h-11 w-full items-center justify-center border-3 px-sp-4 py-2.5 text-center font-body text-small break-words sm:w-auto';
+const textCase = plainText ? '' : 'uppercase tracking-button';
 
 // Hover: inversión completa. Active: borde de 5 px simulado con sombra interior (sin mover nada).
 const variants = {
@@ -26,11 +29,11 @@ const disabled = 'cursor-not-allowed border-line-disabled bg-sunken text-muted';
 
 {
   href ? (
-    <a href={href} download={download || undefined} class:list={[base, variants[variant], className]}>
+    <a href={href} download={download || undefined} class:list={[base, textCase, variants[variant], className]}>
       <slot />
     </a>
   ) : (
-    <span aria-disabled="true" class:list={[base, disabled, className]}>
+    <span aria-disabled="true" class:list={[base, textCase, disabled, className]}>
       <slot />
     </span>
   )

@@ -7,9 +7,11 @@ interface Props {
   title: string;
   nextPrefix: string;
   next?: { id: string; title: string };
+  /** boxed: bloque con borde de 5 px (Contacto). */
+  variant?: 'default' | 'boxed';
 }
 
-const { id, title, nextPrefix, next } = Astro.props;
+const { id, title, nextPrefix, next, variant = 'default' } = Astro.props;
 const headingId = `${id}-title`;
 ---
 
@@ -17,7 +19,12 @@ const headingId = `${id}-title`;
   id={id}
   aria-labelledby={headingId}
   data-section
-  class="flex flex-col gap-sp-4 border-b-3 border-ink pb-sp-5 lg:gap-sp-5 lg:pb-sp-6"
+  class:list={[
+    'flex flex-col gap-sp-4 lg:gap-sp-5',
+    variant === 'boxed'
+      ? 'border-5 border-ink p-sp-4 lg:p-sp-6'
+      : 'border-b-3 border-ink pb-sp-5 lg:pb-sp-6',
+  ]}
 >
   <h2 id={headingId}>{title}</h2>
   <slot />
