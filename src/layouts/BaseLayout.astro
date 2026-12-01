@@ -11,7 +11,7 @@ import '../styles/global.css';
 // URL final de la fuente del título, para precargarla.
 import headlineFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 
-import type { Locale } from '../i18n';
+import { hreflangs, localePaths, type Locale } from '../i18n';
 
 interface Props {
   lang: Locale;
@@ -20,6 +20,10 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
+
+// URL absoluta de la versión de cada idioma (site viene de astro.config.mjs).
+const urlFor = (locale: Locale) => new URL(localePaths[locale], Astro.site).href;
+const locales = Object.keys(localePaths) as Locale[];
 ---
 
 <!doctype html>
@@ -30,6 +34,9 @@ const { lang, title, description } = Astro.props;
     <link rel="preload" href={headlineFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={urlFor(lang)} />
+    {locales.map((locale) => <link rel="alternate" hreflang={hreflangs[locale]} href={urlFor(locale)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
   </head>
   <body>
     <slot />
