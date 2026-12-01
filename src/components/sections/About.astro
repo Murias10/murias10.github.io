@@ -1,0 +1,35 @@
+---
+// Sobre mí: párrafo, tres habilidades blandas con su prueba, idiomas y aprendizaje actual.
+import { getDictionary, type Locale } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { about } = getDictionary(locale);
+---
+
+<p class="max-w-prose">{about.body}</p>
+
+<ul class="grid gap-sp-3 md:grid-cols-3 md:gap-sp-4">
+  {
+    about.softSkills.map((skill) => (
+      <li class="flex flex-col gap-sp-1 border-3 border-ink p-sp-3">
+        <h3 class="text-small uppercase tracking-chip">{skill.title}</h3>
+        <p class="text-small">{skill.proof}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<dl class="flex flex-col gap-sp-1 border-t-3 border-ink pt-sp-3 font-mono text-small">
+  <div>
+    <dt class="inline">{about.languagesLabel}:</dt>
+    <dd class="inline">{about.languages}</dd>
+  </div>
+  <div>
+    <dt class="inline">{about.learningLabel}:</dt>
+    <dd class="inline">{about.learning}</dd>
+  </div>
+</dl>

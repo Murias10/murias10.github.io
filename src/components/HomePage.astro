@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
 import Section from './Section.astro';
+import About from './sections/About.astro';
 import Hero from './sections/Hero.astro';
 import { getDictionary, sectionOrder, type Locale, type SectionKey } from '../i18n';
 
@@ -41,7 +42,9 @@ const sectionProps = (key: SectionKey) => {
     class="mx-auto flex max-w-page flex-col gap-sp-6 px-sp-3 py-sp-5 lg:gap-sp-8 lg:px-sp-5 lg:py-sp-7"
   >
     <Hero locale={locale} />
-    <Section {...sectionProps('about')} />
+    <Section {...sectionProps('about')}>
+      <About locale={locale} />
+    </Section>
     <Section {...sectionProps('project')} />
     <Section {...sectionProps('otherProjects')} />
     <Section {...sectionProps('tech')} />
