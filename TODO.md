@@ -7,7 +7,7 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [ ] CV en PDF, versiones ES y EN: sustituir los ejemplos de `public/cv/diego-murias-suarez-cv-es.pdf` y `public/cv/diego-murias-suarez-cv-en.pdf`. Los botones ya funcionan.
 - [ ] Captura de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales): guardarla como `src/assets/teachingplanner.png` (o .jpg/.webp).
 - [ ] Vídeo de la demo: dónde alojarlo y su URL.
-- [ ] Favicon propio (se quitó el de Astro).
+- [x] Favicon e icono personal: monograma DM invertido.
 
 ## Datos
 - [x] URL de LinkedIn.

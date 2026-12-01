@@ -54,6 +54,7 @@
   --tracking-*: initial;
   --tracking-chip: 1px;
   --tracking-button: 2px;
+  --tracking-normal: 0;
 
   /* Ancho máximo del contenido */
   --container-page: 65rem;

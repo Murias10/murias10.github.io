@@ -35,9 +35,16 @@ const navLinkClass =
   >
     <a
       href="#top"
-      class="order-1 inline-flex min-h-11 items-center font-body text-h4 font-semibold uppercase tracking-chip whitespace-nowrap hover:underline underline-offset-4"
+      class="group/brand order-1 inline-flex min-h-11 items-center gap-sp-2 font-body text-h4 font-semibold uppercase tracking-chip whitespace-nowrap"
     >
-      {common.brand}
+      <!-- Monograma: decorativo, el nombre ya da el texto del enlace -->
+      <span
+        aria-hidden="true"
+        class="inline-flex size-9 shrink-0 items-center justify-center bg-ink font-headline text-small font-normal tracking-normal text-paper"
+      >
+        {common.monogram}
+      </span>
+      <span class="underline-offset-4 group-hover/brand:underline">{common.brand}</span>
     </a>
 
     <!-- Idioma: el actual marcado y el otro como enlace a su URL -->

@@ -4,6 +4,7 @@ import type { TechId } from './types';
 export const common = {
   name: 'Diego Murias Suárez',
   brand: 'Diego Murias',
+  monogram: 'DM',
   links: {
     github: { label: 'GitHub', href: 'https://github.com/murias10' },
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/diego-murias-su%C3%A1rez-48b339370/' },
