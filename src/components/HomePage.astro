@@ -57,7 +57,7 @@ const sectionProps = (key: SectionKey) => {
     <Section {...sectionProps('project')}>
       <FeaturedProject locale={locale} />
     </Section>
-    <Section {...sectionProps('otherProjects')}>
+    <Section {...sectionProps('otherProjects')} navTarget={t.sections.project.id}>
       <OtherProjects locale={locale} />
     </Section>
     <Section {...sectionProps('tech')}>

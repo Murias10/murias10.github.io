@@ -121,7 +121,9 @@ const navLinkClass =
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) setActive(entry.target.id);
+        // Una sección sin ancla propia puede indicar cuál resaltar (data-nav-target).
+        const target = entry.target as HTMLElement;
+        if (entry.isIntersecting) setActive(target.dataset.navTarget ?? target.id);
       }
     },
     { rootMargin: '-45% 0px -50% 0px' },

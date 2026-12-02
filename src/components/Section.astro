@@ -7,11 +7,13 @@ interface Props {
   title: string;
   nextPrefix: string;
   next?: { id: string; title: string };
+  /** Ancla de la barra que se resalta en esta sección, si no tiene una propia. */
+  navTarget?: string;
   /** boxed: bloque con borde de 5 px (Contacto). */
   variant?: 'default' | 'boxed';
 }
 
-const { id, title, nextPrefix, next, variant = 'default' } = Astro.props;
+const { id, title, nextPrefix, next, navTarget, variant = 'default' } = Astro.props;
 const headingId = `${id}-title`;
 ---
 
@@ -19,6 +21,7 @@ const headingId = `${id}-title`;
   id={id}
   aria-labelledby={headingId}
   data-section
+  data-nav-target={navTarget}
   class:list={[
     'flex flex-col gap-sp-4 lg:gap-sp-5',
     variant === 'boxed'
