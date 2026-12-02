@@ -47,7 +47,7 @@ export const es = {
       { title: 'Autonomía', proof: '[prueba concreta]' },
     ],
     languagesLabel: 'Idiomas',
-    languages: '[idiomas y nivel]',
+    languages: 'Inglés B2 (certificado de Cambridge)',
     learningLabel: 'Ahora estoy aprendiendo',
     learning: '[...]',
   },
@@ -126,19 +126,19 @@ export const es = {
   },
   experience: {
     role: 'Desarrollador Java',
-    company: '[Empresa]',
-    start: '[Fecha inicio]',
+    company: 'Seresco',
+    start: 'marzo de 2025',
     current: 'actualidad',
     description:
-      'Desarrollo de aplicaciones web para la administración pública con Java, Spring y JSF/PrimeFaces.',
+      'Desarrollo de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces.',
     rolesLabel: 'Roles',
-    roles: '[...]',
+    roles: 'desarrollo y despliegue en tres proyectos',
   },
   education: {
     institution: 'Universidad de Oviedo',
     degree: 'Grado en Ingeniería Informática del Software',
     school: 'Universidad de Oviedo · Escuela de Ingeniería Informática',
-    years: '[años]',
+    years: '2021 – 2026',
   },
   contact: {
     cvCta: 'Descargar CV',

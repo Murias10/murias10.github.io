@@ -14,10 +14,11 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [x] Correo de contacto: murias101010@gmail.com.
 - [ ] Dominio propio (hasta entonces `https://murias10.github.io`).
 - [ ] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación, Autonomía).
-- [ ] Experiencia: empresa, fecha de inicio y roles.
-- [ ] Formación: años del grado.
+- [x] Experiencia: Seresco, marzo de 2025, desarrollo y despliegue (cliente Xunta de Galicia confirmado).
+- [x] Formación: 2021 – 2026.
 - [ ] Segundo proyecto de "Otros proyectos".
-- [ ] Idiomas y nivel, y "Ahora estoy aprendiendo".
+- [x] Idiomas: inglés B2 (Cambridge).
+- [ ] "Ahora estoy aprendiendo".
 - [ ] Hacer público el repositorio TeachingPlanner (revisar antes correos y contraseña de `init-data.sql`, también en el historial).
 - [ ] Texto de "Sobre mí" (3 líneas) y revisión del inglés.
 
