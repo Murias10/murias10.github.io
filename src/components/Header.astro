@@ -6,7 +6,6 @@ import {
   getDictionary,
   hreflangs,
   localePaths,
-  otherLocale,
   sectionOrder,
   type Locale,
 } from '../i18n';
@@ -17,7 +16,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const other = otherLocale(locale);
+// Orden fijo de los idiomas en el selector, igual en todas las páginas.
+const languageOrder: Locale[] = ['es', 'en'];
 
 // Solo las secciones con texto de navegación aparecen en la barra.
 const navItems = sectionOrder.flatMap((key) => {
@@ -35,23 +35,36 @@ const navLinkClass =
   >
     <BrandLink href="#top" class="order-1" />
 
-    <!-- Idioma: el actual marcado y el otro como enlace a su URL -->
+    <!-- Idioma: orden fijo (ES | EN). El actual va invertido; el otro es un enlace a su URL. -->
     <nav
       aria-label={t.a11y.languageNav}
       class="order-2 flex items-center gap-sp-1 font-mono text-small uppercase lg:order-3"
     >
-      <span class="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-sp-2 text-paper">
-        {t.language.current}
-      </span>
-      <span aria-hidden="true">|</span>
-      <a
-        href={localePaths[other]}
-        hreflang={hreflangs[other]}
-        lang={hreflangs[other]}
-        class="inline-flex min-h-11 items-center border-2 border-transparent px-sp-2 underline underline-offset-4 hover:text-link"
-      >
-        {t.language.other}<span class="sr-only"> — {t.language.otherLabel}</span>
-      </a>
+      {
+        languageOrder.map((code, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">|</span>}
+            {code === locale ? (
+              <span
+                aria-current="page"
+                class="inline-flex min-h-11 items-center border-2 border-ink bg-ink px-sp-2 text-paper"
+              >
+                {t.language.current}
+              </span>
+            ) : (
+              <a
+                href={localePaths[code]}
+                hreflang={hreflangs[code]}
+                lang={hreflangs[code]}
+                class="inline-flex min-h-11 items-center border-2 border-transparent px-sp-2 underline underline-offset-4 hover:text-link"
+              >
+                {t.language.other}
+                <span class="sr-only"> — {t.language.otherLabel}</span>
+              </a>
+            )}
+          </>
+        ))
+      }
     </nav>
 
     <!-- Anclas: un solo <nav>. En móvil, desplegable; desde lg, en línea. -->
