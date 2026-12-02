@@ -1,8 +1,8 @@
 ---
-// Barra superior fija: nombre, anclas de sección y enlace al otro idioma.
+// Barra superior fija: monograma, anclas de sección y enlace al otro idioma.
 // En móvil las anclas van en un desplegable <details>; desde lg, en línea.
+import BrandLink from './BrandLink.astro';
 import {
-  common,
   getDictionary,
   hreflangs,
   localePaths,
@@ -33,19 +33,7 @@ const navLinkClass =
   <div
     class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-sp-2 px-sp-3 py-sp-2 lg:flex-nowrap lg:gap-sp-4 lg:px-sp-5"
   >
-    <a
-      href="#top"
-      class="group/brand order-1 inline-flex min-h-11 items-center gap-sp-2 font-body text-h4 font-semibold uppercase tracking-chip whitespace-nowrap"
-    >
-      <!-- Monograma: decorativo, el nombre ya da el texto del enlace -->
-      <span
-        aria-hidden="true"
-        class="inline-flex size-9 shrink-0 items-center justify-center bg-ink font-headline text-small font-normal tracking-normal text-paper"
-      >
-        {common.monogram}
-      </span>
-      <span class="underline-offset-4 group-hover/brand:underline">{common.brand}</span>
-    </a>
+    <BrandLink href="#top" class="order-1" />
 
     <!-- Idioma: el actual marcado y el otro como enlace a su URL -->
     <nav

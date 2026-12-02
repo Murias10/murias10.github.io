@@ -3,8 +3,7 @@ import type { TechId } from './types';
 // Textos y enlaces que no cambian con el idioma.
 export const common = {
   name: 'Diego Murias Suárez',
-  brand: 'Diego Murias',
-  monogram: 'DM',
+  monogram: 'DMS',
   links: {
     github: { label: 'GitHub', href: 'https://github.com/murias10' },
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/diego-murias-su%C3%A1rez-48b339370/' },

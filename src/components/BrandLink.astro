@@ -1,0 +1,23 @@
+---
+// Monograma DMS como enlace de marca (barra superior y 404).
+// Solo se ve el monograma; el nombre completo es el texto accesible del enlace.
+import { common } from '../i18n';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-flex size-11 shrink-0 items-center justify-center border-3 border-ink bg-ink font-headline text-small text-paper hover:bg-paper hover:text-ink',
+    className,
+  ]}
+>
+  <span aria-hidden="true">{common.monogram}</span>
+  <span class="sr-only">{common.name}</span>
+</a>

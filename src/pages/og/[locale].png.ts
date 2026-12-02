@@ -58,7 +58,7 @@ export const GET: APIRoute = async ({ params, site }) => {
           backgroundColor: '#000000',
           color: '#ffffff',
           fontFamily: 'Archivo Black',
-          fontSize: 44,
+          fontSize: 36,
         },
         common.monogram,
       ),
