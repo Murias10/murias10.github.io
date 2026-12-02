@@ -3,15 +3,12 @@ import { join } from 'node:path';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
-import { common, getDictionary, type Locale } from '../../i18n';
+import { common, getDictionary, locales, type Locale } from '../../i18n';
 
 // Imagen Open Graph (vista previa al compartir el enlace), 1200×630, una por idioma.
 // Se genera al compilar con las fuentes del sitio: /og/es.png y /og/en.png.
 
-export const getStaticPaths = (() => [
-  { params: { locale: 'es' } },
-  { params: { locale: 'en' } },
-]) satisfies GetStaticPaths;
+export const getStaticPaths = (() => locales.map((locale) => ({ params: { locale } }))) satisfies GetStaticPaths;
 
 const fontFile = (pkg: string, file: string) =>
   readFileSync(join(process.cwd(), 'node_modules', '@fontsource', pkg, 'files', file));

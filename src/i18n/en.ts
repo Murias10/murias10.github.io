@@ -140,9 +140,6 @@ export const en = {
     school: 'University of Oviedo · School of Computer Engineering',
     years: '2021 – 2026',
   },
-  contact: {
-    cvCta: 'Download CV',
-  },
   notFound: {
     title: 'Page not found',
     message: 'This address does not exist or has changed.',

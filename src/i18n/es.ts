@@ -140,9 +140,6 @@ export const es = {
     school: 'Universidad de Oviedo · Escuela de Ingeniería Informática',
     years: '2021 – 2026',
   },
-  contact: {
-    cvCta: 'Descargar CV',
-  },
   notFound: {
     title: 'Página no encontrada',
     message: 'Esta dirección no existe o ha cambiado.',

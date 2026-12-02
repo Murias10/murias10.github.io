@@ -5,6 +5,9 @@ import type { Dictionary, Locale, SectionKey } from './types';
 
 const dictionaries: Record<Locale, Dictionary> = { es, en };
 
+// Idiomas en el orden en que se muestran (selector, 404).
+export const locales: Locale[] = ['es', 'en'];
+
 // Ruta de la página principal de cada idioma.
 export const localePaths: Record<Locale, string> = {
   es: '/',
@@ -34,14 +37,8 @@ export const sectionOrder: SectionKey[] = [
   'contact',
 ];
 
-// Devuelve los textos del idioma pedido.
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
-}
-
-// Devuelve el otro idioma (solo hay dos).
-export function otherLocale(locale: Locale): Locale {
-  return locale === 'es' ? 'en' : 'es';
 }
 
 export { common };

@@ -147,9 +147,6 @@ export interface Dictionary {
     school: string;
     years: string;
   };
-  contact: {
-    cvCta: string;
-  };
   notFound: {
     title: string;
     message: string;

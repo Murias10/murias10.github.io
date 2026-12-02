@@ -15,9 +15,6 @@
   --color-muted: #666666;
   --color-line-disabled: #cccccc;
   --color-link: #0000ff;
-  --color-success: #008000;
-  --color-warning: #ffa500;
-  --color-error: #ff0000;
 
   /* Fuentes */
   --font-*: initial;
@@ -33,10 +30,6 @@
   --text-body--line-height: 1.6;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
-  --text-tiny: 0.75rem;
-  --text-tiny--line-height: 1.4;
-  --text-mono: 0.9375rem;
-  --text-mono--line-height: 1.5;
   --text-chip: 0.6875rem;
   --text-chip--line-height: 1.4;
 
@@ -54,7 +47,6 @@
   --tracking-*: initial;
   --tracking-chip: 1px;
   --tracking-button: 2px;
-  --tracking-normal: 0;
 
   /* Ancho máximo del contenido */
   --container-page: 65rem;
@@ -66,10 +58,7 @@
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
 
-  /*
-   * Bordes: se usan border-1, border-3 y border-5 (y border-2 en chips).
-   * Tailwind v4 acepta cualquier ancho entero sin declararlo.
-   */
+  /* Bordes: border-1/3/5 (y border-2 en chips); Tailwind v4 admite cualquier ancho entero. */
 }
 
 @layer base {
@@ -118,7 +107,6 @@
 
   /* Foco de teclado: contorno negro, nunca azul */
   a:focus-visible,
-  button:focus-visible,
   summary:focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;

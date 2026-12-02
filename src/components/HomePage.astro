@@ -1,5 +1,4 @@
 ---
-// Página principal completa. La usan / y /en/ con su idioma.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from './Footer.astro';
 import Header from './Header.astro';
@@ -22,7 +21,6 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 
-// Props de cada sección: ancla, título y enlace a la siguiente (la última no tiene).
 const sectionProps = (key: SectionKey) => {
   const nextKey = sectionOrder[sectionOrder.indexOf(key) + 1];
   return {

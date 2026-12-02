@@ -1,5 +1,4 @@
 ---
-// Contacto: correo (botón Primary) y CV (botón Secondary). GitHub y LinkedIn ya están en la cabecera.
 import Button from '../ui/Button.astro';
 import { common, getDictionary, type Locale } from '../../i18n';
 import { availableHref } from '../../lib/links';
@@ -16,5 +15,5 @@ const t = getDictionary(locale);
   <Button variant="primary" href={`mailto:${common.links.email}`} plainText>
     {common.links.email}
   </Button>
-  <Button variant="secondary" href={availableHref(t.hero.cvHref)} download>{t.contact.cvCta}</Button>
+  <Button variant="secondary" href={availableHref(t.hero.cvHref)} download>{t.hero.cvCta}</Button>
 </div>

@@ -4,9 +4,8 @@
 // Sin redirección ni JavaScript. No se indexa.
 import BrandLink from '../components/BrandLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { common, getDictionary, localePaths, type Locale } from '../i18n';
+import { common, getDictionary, localePaths, locales } from '../i18n';
 
-const locales: Locale[] = ['es', 'en'];
 const es = getDictionary('es');
 ---
 

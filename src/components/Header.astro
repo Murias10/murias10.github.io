@@ -1,11 +1,10 @@
 ---
-// Barra superior fija: monograma, anclas de sección y enlace al otro idioma.
-// En móvil las anclas van en un desplegable <details>; desde lg, en línea.
 import BrandLink from './BrandLink.astro';
 import {
   getDictionary,
   hreflangs,
   localePaths,
+  locales,
   sectionOrder,
   type Locale,
 } from '../i18n';
@@ -16,10 +15,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-// Orden fijo de los idiomas en el selector, igual en todas las páginas.
-const languageOrder: Locale[] = ['es', 'en'];
 
-// Solo las secciones con texto de navegación aparecen en la barra.
 const navItems = sectionOrder.flatMap((key) => {
   const { id, nav } = t.sections[key];
   return nav ? [{ id, label: nav }] : [];
@@ -35,13 +31,12 @@ const navLinkClass =
   >
     <BrandLink href="#top" class="order-1" />
 
-    <!-- Idioma: orden fijo (ES | EN). El actual va invertido; el otro es un enlace a su URL. -->
     <nav
       aria-label={t.a11y.languageNav}
       class="order-2 flex items-center gap-sp-1 font-mono text-small uppercase lg:order-3"
     >
       {
-        languageOrder.map((code, index) => (
+        locales.map((code, index) => (
           <>
             {index > 0 && <span aria-hidden="true">|</span>}
             {code === locale ? (
@@ -106,8 +101,6 @@ const navLinkClass =
 </header>
 
 <script>
-  // Único script del sitio.
-
   // 1. Cierra el menú móvil al elegir un ancla.
   const menu = document.querySelector<HTMLDetailsElement>('[data-nav-menu]');
   menu?.querySelectorAll('a').forEach((link) => {

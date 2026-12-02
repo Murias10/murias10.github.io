@@ -1,6 +1,4 @@
 ---
-// Estructura HTML común a todas las páginas: idioma, metadatos, fuentes y estilos globales.
-
 // Fuentes autoalojadas, solo subset latin (font-display: swap ya viene en @fontsource).
 import '@fontsource/archivo-black/latin-400.css';
 import '@fontsource/work-sans/latin-400.css';
@@ -11,7 +9,7 @@ import '../styles/global.css';
 // URL final de la fuente del título, para precargarla.
 import headlineFont from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 
-import { common, hreflangs, localePaths, ogLocales, type Locale } from '../i18n';
+import { common, hreflangs, localePaths, locales, ogLocales, type Locale } from '../i18n';
 
 interface Props {
   lang: Locale;
@@ -25,7 +23,6 @@ const { lang, title, description, noindex = false } = Astro.props;
 
 // URL absoluta de la versión de cada idioma (site viene de astro.config.mjs).
 const urlFor = (locale: Locale) => new URL(localePaths[locale], Astro.site).href;
-const locales = Object.keys(localePaths) as Locale[];
 const otherLocales = locales.filter((locale) => locale !== lang);
 
 // Imagen para la vista previa al compartir (generada en src/pages/og/).
