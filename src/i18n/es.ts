@@ -4,7 +4,7 @@ import type { Dictionary } from './types';
 export const es = {
   meta: {
     title: 'Diego Murias Suárez · Ingeniero informático del software',
-    description: 'Construyo aplicaciones web, de la base de datos al despliegue.',
+    description: 'Convierto problemas reales en software, del análisis al despliegue.',
   },
   a11y: {
     skipLink: 'Saltar al contenido',
@@ -21,7 +21,7 @@ export const es = {
   },
   sections: {
     about: { id: 'sobre-mi', title: 'Sobre mí', nav: 'Sobre mí' },
-    project: { id: 'proyecto', title: 'Proyecto destacado', nav: 'Proyecto' },
+    project: { id: 'proyecto', title: 'Proyecto destacado', nav: 'Proyectos' },
     otherProjects: { id: 'otros-proyectos', title: 'Otros proyectos' },
     tech: { id: 'tecnologias', title: 'Tecnologías', nav: 'Tecnologías' },
     experience: { id: 'experiencia', title: 'Experiencia', nav: 'Experiencia' },
@@ -30,8 +30,8 @@ export const es = {
   },
   nextPrefix: 'Siguiente:',
   hero: {
-    role: 'Ingeniero informático del software · Desarrollador full stack',
-    tagline: 'Construyo aplicaciones web, de la base de datos al despliegue.',
+    role: 'Ingeniero informático del software · Desarrollador Full Stack',
+    tagline: 'Convierto problemas reales en software, del análisis al despliegue.',
     photoAlt: 'Foto de Diego Murias Suárez',
     photoPlaceholder: '[foto]',
     projectCta: 'Ver proyecto',
@@ -40,29 +40,43 @@ export const es = {
     email: 'Correo',
   },
   about: {
-    body: '[Texto de «Sobre mí», tres líneas]',
+    body: 'Ingeniero informático del software por la Universidad de Oviedo y desarrollador Java en Seresco desde marzo de 2025. Parto del análisis del problema y llevo la solución hasta producción, como hice en mi TFG, TeachingPlanner: lo analicé, lo desarrollé y lo desplegué para la propia Escuela.',
     softSkills: [
-      { title: 'Trabajo con cliente', proof: '[prueba concreta]' },
-      { title: 'Comunicación', proof: '[prueba concreta]' },
-      { title: 'Autonomía', proof: '[prueba concreta]' },
+      {
+        title: 'Trabajo con cliente',
+        proof:
+          'Mi TFG fue un encargo real de la Escuela, trabajado con el director y el jefe de estudios, mis tutores. Sustituí el flujo de correos a jefatura por solicitudes dentro de la aplicación.',
+      },
+      {
+        title: 'Comunicación y equipo',
+        proof:
+          'En Seresco trabajo dentro de un equipo y me coordino con mis compañeros. Defendí el TFG en inglés, de forma presencial, en la Universidad de Oviedo.',
+      },
+      {
+        title: 'Autonomía',
+        proof:
+          'Planifiqué y llevé el TFG de principio a fin por mi cuenta. Mis tutores lo revisaban en reuniones puntuales y aportaban requisitos.',
+      },
     ],
     languagesLabel: 'Idiomas',
     languages: 'Inglés B2 (certificado de Cambridge)',
     learningLabel: 'Ahora estoy aprendiendo',
-    learning: '[...]',
+    learning: 'Sistemas, redes y hardware con mi home lab. Nuevas tecnologías, para saber cuál elegir según el proyecto.',
   },
   project: {
     subtitle:
       'Planificación académica para la Escuela de Ingeniería Informática de la Universidad de Oviedo',
     summary:
-      'Mi TFG: una aplicación web con microservicios para planificar horarios universitarios. Importa y exporta el formato de texto heredado, sincroniza con Google Calendar y separa a administradores y profesorado con solicitudes de cambio.',
-    role: 'Mi rol: análisis, desarrollo y despliegue.',
+      'Mi TFG, encargado por la propia Escuela: una aplicación web con microservicios para planificar horarios universitarios, que sustituye a su sistema heredado basado en la edición manual de ficheros de texto.',
+    role: 'Mi rol: análisis, diseño, desarrollo y despliegue.',
     imageAlt: '[captura de TeachingPlanner]',
-    tags: ['react', 'typescript', 'nodejs', 'mariadb', 'docker', 'githubActions'],
-    videoCta: 'Ver el vídeo',
-    videoHref: '[URL del vídeo]',
+    imageCta: 'Ver a tamaño completo ↗',
+    tags: ['react', 'typescript', 'nodejs', 'express', 'mariadb', 'docker', 'githubActions', 'sonarqube'],
+    demoCta: 'Ver la demo',
+    demoHref: '[URL de la demo]',
     codeCta: 'Ver el código',
-    demoNote: 'Demo alojada en un servidor de la universidad, accesible solo por VPN.',
+    demoNote: 'Demo alojada en un servidor de la Universidad de Oviedo.',
+    demoSoon: 'La demo estará disponible próximamente, alojada en un servidor de la Universidad de Oviedo.',
     detailsToggle: 'Ver detalles',
     architecture: {
       title: 'Arquitectura',
@@ -80,20 +94,24 @@ export const es = {
       },
       caption: 'Microservicios con API Gateway',
     },
-    decisions: {
-      title: 'Decisiones clave',
+    features: {
+      title: 'Funcionalidades',
       items: [
-        'Microservicios antes que monolito',
-        'MariaDB antes que MongoDB',
-        'SPA con Vite antes que Next.js',
+        'Detección de conflictos de horarios en tiempo real',
+        'Solicitudes de cambio del profesorado, en lugar de correos',
+        'Importación y exportación del formato heredado',
+        'Sincronización con Google Calendar',
+        'Consulta pública de horarios, sin iniciar sesión',
       ],
     },
     quality: {
       title: 'Calidad y despliegue',
       items: [
         'Tests de integración y E2E',
+        'Análisis de calidad con SonarQube',
         'CI/CD con GitHub Actions',
         'Docker Compose en 3 entornos',
+        'Red privada tras VPN: despliegue con un runner self-hosted en la máquina virtual',
       ],
     },
   },
@@ -107,21 +125,18 @@ export const es = {
         tags: ['debian', 'docker', 'linux'],
         inProgress: true,
       },
-      {
-        name: '[Proyecto]',
-        description: '[Descripción en una línea]',
-        tags: [],
-        inProgress: false,
-      },
     ],
   },
   tech: {
     categories: [
-      { name: 'Backend', items: ['java', 'spring', 'nodejs'] },
+      { name: 'Backend', items: ['java', 'spring', 'nodejs', 'express'] },
       { name: 'Frontend', items: ['typescript', 'react', 'jsf'] },
+      { name: 'Móvil', items: ['kotlin'] },
       { name: 'Datos', items: ['mariadb', 'jpa'] },
-      { name: 'DevOps', items: ['docker', 'githubActions'] },
-      { name: 'Calidad', items: ['playwright', 'jest'] },
+      { name: 'DevOps', items: ['docker', 'githubActions', 'jenkins'] },
+      { name: 'Calidad', items: ['playwright', 'jest', 'sonarqube'] },
+      { name: 'Control de versiones', items: ['git', 'svn', 'github', 'gitlab', 'bitbucket'] },
+      { name: 'Sistemas', items: ['linux', 'debian'] },
     ],
   },
   experience: {
@@ -131,7 +146,7 @@ export const es = {
     current: 'actualidad',
     description:
       'Desarrollo de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces.',
-    rolesLabel: 'Roles',
+    rolesLabel: 'Funciones',
     roles: 'desarrollo y despliegue en tres proyectos',
   },
   education: {

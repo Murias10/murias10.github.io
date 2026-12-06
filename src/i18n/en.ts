@@ -5,7 +5,7 @@ import type { Dictionary } from './types';
 export const en = {
   meta: {
     title: 'Diego Murias Suárez · Software Engineer',
-    description: 'I build web applications, from the database to deployment.',
+    description: 'I turn real problems into software, from analysis to deployment.',
   },
   a11y: {
     skipLink: 'Skip to content',
@@ -22,7 +22,7 @@ export const en = {
   },
   sections: {
     about: { id: 'about', title: 'About me', nav: 'About' },
-    project: { id: 'project', title: 'Featured project', nav: 'Project' },
+    project: { id: 'project', title: 'Featured project', nav: 'Projects' },
     otherProjects: { id: 'other-projects', title: 'Other projects' },
     tech: { id: 'technologies', title: 'Technologies', nav: 'Technologies' },
     experience: { id: 'experience', title: 'Experience', nav: 'Experience' },
@@ -32,7 +32,7 @@ export const en = {
   nextPrefix: 'Next:',
   hero: {
     role: 'Software Engineer · Full Stack Developer',
-    tagline: 'I build web applications, from the database to deployment.',
+    tagline: 'I turn real problems into software, from analysis to deployment.',
     photoAlt: 'Photo of Diego Murias Suárez',
     photoPlaceholder: '[photo]',
     projectCta: 'View project',
@@ -41,28 +41,42 @@ export const en = {
     email: 'Email',
   },
   about: {
-    body: '[“About me” text, three lines]',
+    body: 'Software engineer from the University of Oviedo and Java developer at Seresco since March 2025. I start from analysing the problem and take the solution all the way to production, as I did in my thesis project, TeachingPlanner: I analysed it, built it and deployed it for the School itself.',
     softSkills: [
-      { title: 'Client-facing work', proof: '[concrete evidence]' },
-      { title: 'Communication', proof: '[concrete evidence]' },
-      { title: 'Autonomy', proof: '[concrete evidence]' },
+      {
+        title: 'Client-facing work',
+        proof:
+          'My thesis was a real commission from the School, developed with its director and head of studies, my supervisors. I replaced the email flow to the head of studies with in-app requests.',
+      },
+      {
+        title: 'Team & communication',
+        proof:
+          'At Seresco I work within a team and coordinate with my colleagues. I defended my thesis in English, in person, at the University of Oviedo.',
+      },
+      {
+        title: 'Autonomy',
+        proof:
+          'I planned and carried out my thesis from start to finish on my own. My supervisors reviewed it in occasional meetings and added requirements.',
+      },
     ],
     languagesLabel: 'Languages',
     languages: 'English B2 (Cambridge certificate)',
     learningLabel: 'Currently learning',
-    learning: '[...]',
+    learning: 'Systems, networking and hardware with my home lab. New technologies, to know which one to choose for each project.',
   },
   project: {
     subtitle: 'Academic scheduling for the School of Computer Engineering at the University of Oviedo',
     summary:
-      'My final degree project: a microservices web app for planning university timetables. It imports and exports the legacy text format, synchronises with Google Calendar, and separates administrators from teaching staff through change requests.',
-    role: 'My role: analysis, development and deployment.',
+      'My thesis, commissioned by the School itself: a microservices web app for planning university timetables, which replaces its legacy system based on manually editing plain-text files.',
+    role: 'My role: analysis, design, development and deployment.',
     imageAlt: '[TeachingPlanner screenshot]',
-    tags: ['react', 'typescript', 'nodejs', 'mariadb', 'docker', 'githubActions'],
-    videoCta: 'Watch the video',
-    videoHref: '[video URL]',
+    imageCta: 'View full size ↗',
+    tags: ['react', 'typescript', 'nodejs', 'express', 'mariadb', 'docker', 'githubActions', 'sonarqube'],
+    demoCta: 'View the demo',
+    demoHref: '[demo URL]',
     codeCta: 'View the code',
-    demoNote: 'Demo hosted on a university server, reachable only through the university VPN.',
+    demoNote: 'Demo hosted on a University of Oviedo server.',
+    demoSoon: 'The demo will be available soon, hosted on a University of Oviedo server.',
     detailsToggle: 'View details',
     architecture: {
       title: 'Architecture',
@@ -80,20 +94,24 @@ export const en = {
       },
       caption: 'Microservices with an API Gateway',
     },
-    decisions: {
-      title: 'Key decisions',
+    features: {
+      title: 'Features',
       items: [
-        'Microservices over a monolith',
-        'MariaDB over MongoDB',
-        'Vite SPA over Next.js',
+        'Real-time detection of timetable conflicts',
+        'Change requests from teaching staff, instead of emails',
+        'Import and export of the legacy format',
+        'Google Calendar synchronisation',
+        'Public timetable access, no login required',
       ],
     },
     quality: {
       title: 'Quality and deployment',
       items: [
         'Integration and E2E tests',
+        'Quality analysis with SonarQube',
         'CI/CD with GitHub Actions',
         'Docker Compose across 3 environments',
+        'Private network behind a VPN: deployed through a self-hosted runner on the virtual machine',
       ],
     },
   },
@@ -107,21 +125,18 @@ export const en = {
         tags: ['debian', 'docker', 'linux'],
         inProgress: true,
       },
-      {
-        name: '[Project]',
-        description: '[One-line description]',
-        tags: [],
-        inProgress: false,
-      },
     ],
   },
   tech: {
     categories: [
-      { name: 'Backend', items: ['java', 'spring', 'nodejs'] },
+      { name: 'Backend', items: ['java', 'spring', 'nodejs', 'express'] },
       { name: 'Frontend', items: ['typescript', 'react', 'jsf'] },
+      { name: 'Mobile', items: ['kotlin'] },
       { name: 'Data', items: ['mariadb', 'jpa'] },
-      { name: 'DevOps', items: ['docker', 'githubActions'] },
-      { name: 'Quality', items: ['playwright', 'jest'] },
+      { name: 'DevOps', items: ['docker', 'githubActions', 'jenkins'] },
+      { name: 'Quality', items: ['playwright', 'jest', 'sonarqube'] },
+      { name: 'Version control', items: ['git', 'svn', 'github', 'gitlab', 'bitbucket'] },
+      { name: 'Systems', items: ['linux', 'debian'] },
     ],
   },
   experience: {
@@ -131,7 +146,7 @@ export const en = {
     current: 'present',
     description:
       'Building web applications for the Xunta de Galicia (Galician regional government) with Java, Spring and JSF/PrimeFaces.',
-    rolesLabel: 'Roles',
+    rolesLabel: 'Responsibilities',
     roles: 'development and deployment across three projects',
   },
   education: {

@@ -14,7 +14,8 @@ interface Props {
 const { locale } = Astro.props;
 const { project } = getDictionary(locale);
 
-const detailColumns = [project.decisions, project.quality];
+const demoHref = availableHref(project.demoHref);
+const detailColumns = [project.features, project.quality];
 const columnClass =
   'flex flex-col gap-sp-2 border-t-3 border-ink p-sp-3 first:border-t-0 lg:border-t-0 lg:border-l-3 lg:p-sp-4 lg:first:border-l-0';
 const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
@@ -22,19 +23,28 @@ const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
 
 <article aria-labelledby="featured-project-title" class="border-5 border-ink">
   <div class="grid gap-sp-4 p-sp-3 lg:grid-cols-12 lg:items-start lg:gap-sp-5 lg:p-sp-5">
-    <figure class="lg:col-span-5">
+    <figure class="flex flex-col gap-sp-1 lg:col-span-5">
       {
         screenshot ? (
-          <Image
-            src={screenshot}
-            alt={project.imageAlt}
-            widths={[400, 800, 1200]}
-            sizes="(min-width: 64rem) 400px, 100vw"
-            loading="lazy"
-            class="aspect-[16/10] w-full border-3 border-ink object-cover"
-          />
+          <>
+            <a href={screenshot.src} target="_blank" rel="noopener" tabindex="-1" class="block hover:opacity-90">
+              <Image
+                src={screenshot}
+                alt={project.imageAlt}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 64rem) 400px, 100vw"
+                loading="lazy"
+                class="h-auto w-full border-3 border-ink"
+              />
+            </a>
+            <figcaption class="font-mono text-small">
+              <a href={screenshot.src} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-link">
+                {project.imageCta}
+              </a>
+            </figcaption>
+          </>
         ) : (
-          <div class="flex aspect-[16/10] w-full items-center justify-center border-3 border-ink bg-sunken p-sp-2 text-center font-mono text-small">
+          <div class="flex aspect-video w-full items-center justify-center border-3 border-ink bg-sunken p-sp-2 text-center font-mono text-small">
             {project.imageAlt}
           </div>
         )
@@ -53,11 +63,11 @@ const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
       <TechList items={project.tags} />
 
       <div class="flex flex-col gap-sp-2 sm:flex-row sm:flex-wrap sm:gap-sp-3">
-        <Button variant="primary" href={availableHref(project.videoHref)}>{project.videoCta}</Button>
+        <Button variant="primary" href={demoHref}>{project.demoCta}</Button>
         <Button variant="secondary" href={common.project.codeHref}>{project.codeCta}</Button>
       </div>
 
-      <p class="text-small">{project.demoNote}</p>
+      <p class="text-small">{demoHref ? project.demoNote : project.demoSoon}</p>
     </div>
   </div>
 

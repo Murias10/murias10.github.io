@@ -18,6 +18,7 @@ export type TechId =
   | 'java'
   | 'spring'
   | 'nodejs'
+  | 'express'
   | 'typescript'
   | 'react'
   | 'jsf'
@@ -25,8 +26,16 @@ export type TechId =
   | 'jpa'
   | 'docker'
   | 'githubActions'
+  | 'jenkins'
+  | 'kotlin'
+  | 'git'
+  | 'svn'
+  | 'github'
+  | 'gitlab'
+  | 'bitbucket'
   | 'playwright'
   | 'jest'
+  | 'sonarqube'
   | 'debian'
   | 'linux';
 
@@ -92,11 +101,15 @@ export interface Dictionary {
     summary: string;
     role: string;
     imageAlt: string;
+    imageCta: string;
     tags: TechId[];
-    videoCta: string;
-    videoHref: string;
+    demoCta: string;
+    demoHref: string;
     codeCta: string;
+    /** Aviso cuando la demo ya está disponible. */
     demoNote: string;
+    /** Aviso mientras la demo aún no tiene URL. */
+    demoSoon: string;
     detailsToggle: string;
     architecture: {
       title: string;
@@ -113,7 +126,7 @@ export interface Dictionary {
       };
       caption: string;
     };
-    decisions: TitledList;
+    features: TitledList;
     quality: TitledList;
   };
   otherProjects: {

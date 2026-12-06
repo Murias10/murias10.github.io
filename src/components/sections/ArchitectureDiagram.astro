@@ -11,11 +11,11 @@ const { locale } = Astro.props;
 const { architecture } = getDictionary(locale).project;
 const n = architecture.nodes;
 
-const box = 'border-1 border-ink bg-paper px-0.5 py-0.5 text-center break-words';
+const box = 'border-1 border-ink bg-paper px-sp-1 py-sp-1 text-center break-words';
 const line = 'mx-auto h-sp-3 w-px bg-ink';
 ---
 
-<div role="img" aria-label={architecture.diagramLabel} class="flex flex-col font-mono text-chip">
+<div role="img" aria-label={architecture.diagramLabel} class="flex flex-col font-body text-small">
   <div class={`${box} mx-auto`}>{n.browser}</div>
   <div class={line}></div>
   <div class={`${box} mx-auto`}>{n.web}</div>
