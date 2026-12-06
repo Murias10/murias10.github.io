@@ -9,7 +9,7 @@ const { locale } = Astro.props;
 const { about } = getDictionary(locale);
 ---
 
-<p class="max-w-prose">{about.body}</p>
+<p>{about.body}</p>
 
 <ul class="grid gap-sp-3 md:grid-cols-3 md:gap-sp-4">
   {
