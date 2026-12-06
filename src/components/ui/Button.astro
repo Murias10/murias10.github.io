@@ -9,6 +9,8 @@ interface Props {
   plainText?: boolean;
 }
 
+import { linkAttrs } from '../../lib/links';
+
 const { variant, href, download = false, plainText = false } = Astro.props;
 
 const base =
@@ -28,7 +30,7 @@ const disabled = 'cursor-not-allowed border-line-disabled bg-sunken text-muted';
 
 {
   href ? (
-    <a href={href} download={download || undefined} class:list={[base, textCase, variants[variant]]}>
+    <a href={href} download={download || undefined} {...linkAttrs(href)} class:list={[base, textCase, variants[variant]]}>
       <slot />
     </a>
   ) : (

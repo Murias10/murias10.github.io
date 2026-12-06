@@ -8,12 +8,14 @@ interface Props {
   rel?: string;
 }
 
+import { linkAttrs } from '../../lib/links';
+
 const { href, icon, rel } = Astro.props;
 ---
 
 <a
   href={href}
-  rel={rel}
+  {...linkAttrs(href, rel)}
   class="inline-flex min-h-11 items-center gap-sp-2 font-mono text-small uppercase underline underline-offset-4 hover:text-link"
 >
   {icon && <Icon name={icon} />}
