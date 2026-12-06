@@ -5,22 +5,22 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 ## Material
 - [ ] Foto de perfil (cuadrada, 1:1): sustituir el ejemplo `src/assets/profile.jpg` por la real.
 - [ ] CV en PDF, versiones ES y EN: sustituir los ejemplos de `public/cv/diego-murias-suarez-cv-es.pdf` y `public/cv/diego-murias-suarez-cv-en.pdf`. Los botones ya funcionan.
-- [ ] Captura de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales): guardarla como `src/assets/teachingplanner.png` (o .jpg/.webp).
-- [ ] Vídeo de la demo: dónde alojarlo y su URL.
+- [x] Captura de TeachingPlanner (16:10, datos de ejemplo, sin correos ni nombres reales): guardada como `src/assets/teachingplanner.png`.
+- [ ] URL de la demo, cuando jefatura la publique en la máquina virtual de la Universidad: ponerla en `demoHref` (`src/i18n/es.ts` y `en.ts`). El botón y el aviso se activan solos. Confirmar entonces si el acceso es público o requiere VPN y ajustar `demoNote`.
 - [x] Favicon e icono personal: monograma DM invertido.
 
 ## Datos
 - [x] URL de LinkedIn.
 - [x] Correo de contacto: murias101010@gmail.com.
 - [ ] Dominio propio (hasta entonces `https://murias10.github.io`).
-- [ ] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación, Autonomía).
+- [x] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación y equipo, Autonomía).
 - [x] Experiencia: Seresco, marzo de 2025, desarrollo y despliegue (cliente Xunta de Galicia confirmado).
 - [x] Formación: 2021 – 2026.
-- [ ] Segundo proyecto de "Otros proyectos".
 - [x] Idiomas: inglés B2 (Cambridge).
-- [ ] "Ahora estoy aprendiendo".
+- [x] "Ahora estoy aprendiendo".
 - [ ] Hacer público el repositorio TeachingPlanner (revisar antes correos y contraseña de `init-data.sql`, también en el historial).
-- [ ] Texto de "Sobre mí" (3 líneas) y revisión del inglés.
+- [x] Texto de "Sobre mí" (3 líneas).
+- [ ] Revisión final del inglés de toda la web.
 
 ## SEO
 - [ ] Dar de alta el sitio en Google Search Console y enviar el sitemap (mejor cuando haya dominio propio).
