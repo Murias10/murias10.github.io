@@ -20,5 +20,4 @@ pnpm-debug.log*
 # Sistema y editores
 .DS_Store
 .idea/
-.vscode/*
-!.vscode/extensions.json
+.vscode/
