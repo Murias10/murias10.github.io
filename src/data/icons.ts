@@ -15,7 +15,7 @@ import {
 import type { TechId } from '../i18n';
 
 // Trazado SVG de un icono monocromo (se pinta con currentColor).
-export interface IconData {
+interface IconData {
   viewBox: string;
   path: string;
 }

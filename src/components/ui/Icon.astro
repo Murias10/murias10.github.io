@@ -3,10 +3,9 @@ import { icons, type IconName } from '../../data/icons';
 
 interface Props {
   name: IconName;
-  class?: string;
 }
 
-const { name, class: className } = Astro.props;
+const { name } = Astro.props;
 const icon = icons[name];
 ---
 
@@ -17,7 +16,7 @@ const icon = icons[name];
   fill="currentColor"
   aria-hidden="true"
   focusable="false"
-  class:list={['shrink-0', className]}
+  class="shrink-0"
 >
   <path d={icon.path}></path>
 </svg>

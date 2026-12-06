@@ -10,11 +10,6 @@ import { join } from 'node:path';
 export function availableHref(href: string): string | undefined {
   if (href.startsWith('[')) return undefined;
 
-  const isLocalFile = href.startsWith('/') && !href.startsWith('//') && !href.endsWith('/');
-  if (isLocalFile) {
-    const filePath = join(process.cwd(), 'public', decodeURIComponent(href.split('#')[0]!));
-    return existsSync(filePath) ? href : undefined;
-  }
-
+  if (href.startsWith('/')) return existsSync(join(process.cwd(), 'public', href)) ? href : undefined;
   return href;
 }

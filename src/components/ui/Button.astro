@@ -7,10 +7,9 @@ interface Props {
   download?: boolean;
   /** Texto tal cual, sin mayúsculas ni espaciado extra (por ejemplo, un correo). */
   plainText?: boolean;
-  class?: string;
 }
 
-const { variant, href, download = false, plainText = false, class: className } = Astro.props;
+const { variant, href, download = false, plainText = false } = Astro.props;
 
 const base =
   'inline-flex min-h-11 w-full items-center justify-center border-3 px-sp-4 py-2.5 text-center font-body text-small break-words sm:w-auto';
@@ -29,11 +28,11 @@ const disabled = 'cursor-not-allowed border-line-disabled bg-sunken text-muted';
 
 {
   href ? (
-    <a href={href} download={download || undefined} class:list={[base, textCase, variants[variant], className]}>
+    <a href={href} download={download || undefined} class:list={[base, textCase, variants[variant]]}>
       <slot />
     </a>
   ) : (
-    <span aria-disabled="true" class:list={[base, textCase, disabled, className]}>
+    <span aria-disabled="true" class:list={[base, textCase, disabled]}>
       <slot />
     </span>
   )
