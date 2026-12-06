@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import ArchitectureDiagram from './ArchitectureDiagram.astro';
 import Button from '../ui/Button.astro';
+import ImageViewer from '../ui/ImageViewer.astro';
 import TechList from '../ui/TechList.astro';
 import { common, getDictionary, type Locale } from '../../i18n';
 import { projectScreenshot as screenshot } from '../../lib/images';
@@ -23,33 +23,23 @@ const columnTitleClass = 'font-headline text-small uppercase tracking-chip';
 
 <article aria-labelledby="featured-project-title" class="border-5 border-ink">
   <div class="grid gap-sp-4 p-sp-3 lg:grid-cols-12 lg:items-start lg:gap-sp-5 lg:p-sp-5">
-    <figure class="flex flex-col gap-sp-1 lg:col-span-5">
-      {
-        screenshot ? (
-          <>
-            <a href={screenshot.src} target="_blank" rel="noopener" tabindex="-1" class="block hover:opacity-90">
-              <Image
-                src={screenshot}
-                alt={project.imageAlt}
-                widths={[400, 800, 1200]}
-                sizes="(min-width: 64rem) 400px, 100vw"
-                loading="lazy"
-                class="h-auto w-full border-3 border-ink"
-              />
-            </a>
-            <figcaption class="font-mono text-small">
-              <a href={screenshot.src} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-link">
-                {project.imageCta}
-              </a>
-            </figcaption>
-          </>
-        ) : (
-          <div class="flex aspect-video w-full items-center justify-center border-3 border-ink bg-sunken p-sp-2 text-center font-mono text-small">
-            {project.imageAlt}
-          </div>
-        )
-      }
-    </figure>
+    {
+      screenshot ? (
+        <ImageViewer
+          image={screenshot}
+          alt={project.imageAlt}
+          openLabel={project.imageCta}
+          closeLabel={project.imageClose}
+          actualLabel={project.imageActual}
+          fitLabel={project.imageFit}
+          class="lg:col-span-5"
+        />
+      ) : (
+        <div class="flex aspect-video w-full items-center justify-center border-3 border-ink bg-sunken p-sp-2 text-center font-mono text-small lg:col-span-5">
+          {project.imageAlt}
+        </div>
+      )
+    }
 
     <div class="flex min-w-0 flex-col gap-sp-4 lg:col-span-7">
       <div class="flex flex-col gap-sp-2">

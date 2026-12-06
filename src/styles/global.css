@@ -105,8 +105,14 @@
     line-height: 1.1;
   }
 
+  /* Con una ventana modal abierta, la página de detrás no se desplaza */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   /* Foco de teclado: contorno negro, nunca azul */
   a:focus-visible,
+  button:focus-visible,
   summary:focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
