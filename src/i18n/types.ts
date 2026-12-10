@@ -153,13 +153,17 @@ export interface Dictionary {
     rolesLabel: string;
     roles: string;
   }[];
+  /** Estudios, el más reciente primero (un máster futuro iría arriba). */
   education: {
     /** Nombre de la universidad (para los datos estructurados). */
     institution: string;
-    degree: string;
     school: string;
-    years: string;
-  };
+    degree: string;
+    period: string;
+    note: string;
+    /** Trabajo de fin de estudios: enlaza a la sección del proyecto. */
+    thesis?: { label: string; grade: string };
+  }[];
   notFound: {
     title: string;
     message: string;

@@ -1,4 +1,5 @@
 ---
+import TimelineMarker from '../ui/TimelineMarker.astro';
 import { getDictionary, type Locale } from '../../i18n';
 
 interface Props {
@@ -14,8 +15,7 @@ const { experience } = getDictionary(locale);
     experience.map((job) => (
     <div class="flex flex-col gap-sp-4">
       <div class="relative flex flex-col gap-sp-1">
-        {/* Empresa: cuadrado hueco más grande sobre la línea; las etapas, cuadrado relleno */}
-        <span aria-hidden="true" class="absolute top-0 -left-[38px] size-[23px] border-3 border-ink bg-paper lg:-left-[54px]" />
+        <TimelineMarker kind="group" />
         <h3 class="font-body text-h4 font-semibold">{job.company}</h3>
         <p class="font-semibold">{job.role}</p>
         <p class="font-mono text-small">{job.location}</p>
@@ -24,8 +24,7 @@ const { experience } = getDictionary(locale);
         {
           job.positions.map((position) => (
             <li class="relative flex flex-col sm:grid sm:grid-cols-[14rem_auto] sm:items-baseline sm:gap-sp-4">
-              {/* Marcador cuadrado centrado sobre el borde de 5 px de la línea de tiempo */}
-              <span aria-hidden="true" class="absolute top-[5px] -left-[34px] size-[15px] bg-ink lg:-left-[50px]" />
+              <TimelineMarker kind="item" />
               <span class="font-semibold">{position.type}</span>
               <span class="font-mono text-small">{position.period}</span>
             </li>

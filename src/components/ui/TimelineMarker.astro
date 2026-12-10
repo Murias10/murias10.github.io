@@ -1,0 +1,19 @@
+---
+// Cuadrado centrado sobre el borde de 5 px de la línea de tiempo (pl-sp-4, lg:pl-sp-5).
+// group: centro o empresa (hueco, grande). item: etapa (relleno, pequeño).
+interface Props {
+  kind: 'group' | 'item';
+}
+
+const { kind } = Astro.props;
+---
+
+<span
+  aria-hidden="true"
+  class:list={[
+    'absolute',
+    kind === 'group'
+      ? 'top-0 -left-[38px] size-[23px] border-3 border-ink bg-paper lg:-left-[54px]'
+      : 'top-[5px] -left-[34px] size-[15px] bg-ink lg:-left-[50px]',
+  ]}
+></span>

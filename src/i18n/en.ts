@@ -153,12 +153,16 @@ export const en = {
         'development and deployment of web applications for the Xunta de Galicia (Galician regional government) with Java, Spring and JSF/PrimeFaces, across three projects.',
     },
   ],
-  education: {
-    institution: 'University of Oviedo',
-    degree: 'Bachelor’s Degree in Software Engineering',
-    school: 'University of Oviedo · School of Computer Engineering',
-    years: '2021 – 2026',
-  },
+  education: [
+    {
+      institution: 'University of Oviedo',
+      school: 'University of Oviedo · School of Computer Engineering',
+      degree: 'Bachelor’s Degree in Software Engineering',
+      period: '2021 – 2026',
+      note: 'Degree taught in English',
+      thesis: { label: 'Final project', grade: '9/10' },
+    },
+  ],
   notFound: {
     title: 'Page not found',
     message: 'This address does not exist or has changed.',
