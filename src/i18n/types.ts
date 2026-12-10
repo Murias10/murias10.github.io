@@ -144,7 +144,7 @@ export interface Dictionary {
   tech: {
     categories: { name: string; items: TechId[] }[];
   };
-  /** Una empresa, el puesto y sus etapas (tipo de contrato), la más reciente primero. */
+  /** Empresas, la más reciente primero; cada una con su puesto y sus etapas (tipo de contrato). */
   experience: {
     company: string;
     role: string;
@@ -152,7 +152,7 @@ export interface Dictionary {
     positions: { type: string; period: string }[];
     rolesLabel: string;
     roles: string;
-  };
+  }[];
   education: {
     /** Nombre de la universidad (para los datos estructurados). */
     institution: string;

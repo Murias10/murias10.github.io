@@ -9,23 +9,31 @@ const { locale } = Astro.props;
 const { experience } = getDictionary(locale);
 ---
 
-<div class="flex flex-col gap-sp-4 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
-  <div class="flex flex-col gap-sp-1">
-    <h3 class="font-body text-h4 font-semibold">{experience.company}</h3>
-    <p class="font-semibold">{experience.role}</p>
-    <p class="font-mono text-small">{experience.location}</p>
-  </div>
-  <ol class="flex flex-col gap-sp-3">
-    {
-      experience.positions.map((position) => (
-        <li class="relative flex flex-col sm:grid sm:grid-cols-[14rem_auto] sm:items-baseline sm:gap-sp-4">
-          {/* Marcador cuadrado centrado sobre el borde de 5 px de la línea de tiempo */}
-          <span aria-hidden="true" class="absolute top-[5px] -left-[34px] size-[15px] bg-ink lg:-left-[50px]" />
-          <span class="font-semibold">{position.type}</span>
-          <span class="font-mono text-small">{position.period}</span>
-        </li>
-      ))
-    }
-  </ol>
-  <p><span class="font-semibold">{experience.rolesLabel}:</span> {experience.roles}</p>
+<div class="flex flex-col gap-sp-6 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
+  {
+    experience.map((job) => (
+    <div class="flex flex-col gap-sp-4">
+      <div class="relative flex flex-col gap-sp-1">
+        {/* Empresa: cuadrado hueco más grande sobre la línea; las etapas, cuadrado relleno */}
+        <span aria-hidden="true" class="absolute top-0 -left-[38px] size-[23px] border-3 border-ink bg-paper lg:-left-[54px]" />
+        <h3 class="font-body text-h4 font-semibold">{job.company}</h3>
+        <p class="font-semibold">{job.role}</p>
+        <p class="font-mono text-small">{job.location}</p>
+      </div>
+      <ol class="flex flex-col gap-sp-3">
+        {
+          job.positions.map((position) => (
+            <li class="relative flex flex-col sm:grid sm:grid-cols-[14rem_auto] sm:items-baseline sm:gap-sp-4">
+              {/* Marcador cuadrado centrado sobre el borde de 5 px de la línea de tiempo */}
+              <span aria-hidden="true" class="absolute top-[5px] -left-[34px] size-[15px] bg-ink lg:-left-[50px]" />
+              <span class="font-semibold">{position.type}</span>
+              <span class="font-mono text-small">{position.period}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p><span class="font-semibold">{job.rolesLabel}:</span> {job.roles}</p>
+    </div>
+    ))
+  }
 </div>

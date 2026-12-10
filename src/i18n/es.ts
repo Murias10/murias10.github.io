@@ -139,18 +139,20 @@ export const es = {
       { name: 'Sistemas', items: ['linux', 'debian'] },
     ],
   },
-  experience: {
-    company: 'Seresco',
-    role: 'Desarrollador web Java',
-    location: 'Oviedo, Principado de Asturias, España · Híbrido',
-    positions: [
-      { type: 'Jornada completa', period: 'sept. de 2025 – actualidad' },
-      { type: 'Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
-    ],
-    rolesLabel: 'Funciones',
-    roles:
-      'desarrollo y despliegue de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces, en tres proyectos.',
-  },
+  experience: [
+    {
+      company: 'Seresco',
+      role: 'Desarrollador web',
+      location: 'Oviedo, Principado de Asturias, España · Híbrido',
+      positions: [
+        { type: 'Jornada completa', period: 'sept. de 2025 – actualidad' },
+        { type: 'Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
+      ],
+      rolesLabel: 'Funciones',
+      roles:
+        'desarrollo y despliegue de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces, en tres proyectos.',
+    },
+  ],
   education: {
     institution: 'Universidad de Oviedo',
     degree: 'Grado en Ingeniería Informática del Software',
