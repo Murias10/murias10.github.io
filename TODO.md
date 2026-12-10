@@ -14,7 +14,7 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [x] Correo de contacto: murias101010@gmail.com.
 - [ ] Dominio propio (hasta entonces `https://murias10.github.io`).
 - [x] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación y equipo, Autonomía).
-- [x] Experiencia: Seresco, marzo de 2025, desarrollo y despliegue (cliente Xunta de Galicia confirmado).
+- [x] Experiencia: copiada de LinkedIn (dos puestos en Seresco).
 - [x] Formación: 2021 – 2026.
 - [x] Idiomas: inglés B2 (Cambridge).
 - [x] "Ahora estoy aprendiendo".

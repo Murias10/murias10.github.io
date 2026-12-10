@@ -139,16 +139,20 @@ export const es = {
       { name: 'Sistemas', items: ['linux', 'debian'] },
     ],
   },
-  experience: {
-    role: 'Desarrollador Java',
-    company: 'Seresco',
-    start: 'marzo de 2025',
-    current: 'actualidad',
-    description:
-      'Desarrollo de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces.',
-    rolesLabel: 'Funciones',
-    roles: 'desarrollo y despliegue en tres proyectos',
-  },
+  experience: [
+    {
+      role: 'Ingeniero de software',
+      company: 'Seresco · Jornada completa',
+      period: 'sept. de 2025 – actualidad',
+      location: 'Oviedo, Principado de Asturias, España · Híbrido',
+    },
+    {
+      role: 'Ingeniero de software',
+      company: 'Seresco · Contrato de formación',
+      period: 'mar. de 2025 – jul. de 2025',
+      location: 'Oviedo, Principado de Asturias, España · Híbrido',
+    },
+  ],
   education: {
     institution: 'Universidad de Oviedo',
     degree: 'Grado en Ingeniería Informática del Software',
