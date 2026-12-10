@@ -139,20 +139,17 @@ export const en = {
       { name: 'Systems', items: ['linux', 'debian'] },
     ],
   },
-  experience: [
-    {
-      role: 'Software Engineer',
-      company: 'Seresco · Full-time',
-      period: 'Sep 2025 – Present',
-      location: 'Oviedo, Principality of Asturias, Spain · Hybrid',
-    },
-    {
-      role: 'Software Engineer',
-      company: 'Seresco · Apprenticeship',
-      period: 'Mar 2025 – Jul 2025',
-      location: 'Oviedo, Principality of Asturias, Spain · Hybrid',
-    },
-  ],
+  experience: {
+    company: 'Seresco',
+    location: 'Oviedo, Principality of Asturias, Spain · Hybrid',
+    positions: [
+      { role: 'Java Web Developer · Full-time', period: 'Sep 2025 – Present' },
+      { role: 'Java Web Developer · Apprenticeship', period: 'Mar 2025 – Jul 2025' },
+    ],
+    rolesLabel: 'Responsibilities',
+    roles:
+      'development and deployment of web applications for the Xunta de Galicia (Galician regional government) with Java, Spring and JSF/PrimeFaces, across three projects.',
+  },
   education: {
     institution: 'University of Oviedo',
     degree: 'Bachelor’s Degree in Software Engineering',

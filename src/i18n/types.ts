@@ -144,13 +144,14 @@ export interface Dictionary {
   tech: {
     categories: { name: string; items: TechId[] }[];
   };
-  /** Igual que en LinkedIn: un puesto por entrada, el más reciente primero. */
+  /** Una empresa con sus puestos, el más reciente primero. */
   experience: {
-    role: string;
     company: string;
-    period: string;
     location: string;
-  }[];
+    positions: { role: string; period: string }[];
+    rolesLabel: string;
+    roles: string;
+  };
   education: {
     /** Nombre de la universidad (para los datos estructurados). */
     institution: string;

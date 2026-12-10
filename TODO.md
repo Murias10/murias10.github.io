@@ -14,7 +14,8 @@ Datos y decisiones que faltan. Mientras tanto, en la web aparecen como marcadore
 - [x] Correo de contacto: murias101010@gmail.com.
 - [ ] Dominio propio (hasta entonces `https://murias10.github.io`).
 - [x] Tres pruebas concretas para las habilidades blandas (Trabajo con cliente, Comunicación y equipo, Autonomía).
-- [x] Experiencia: copiada de LinkedIn (dos puestos en Seresco).
+- [x] Experiencia: Seresco con dos puestos (Desarrollador web Java) y funciones.
+- [ ] Cambiar en LinkedIn el puesto a "Desarrollador web Java" para que coincida con la web.
 - [x] Formación: 2021 – 2026.
 - [x] Idiomas: inglés B2 (Cambridge).
 - [x] "Ahora estoy aprendiendo".

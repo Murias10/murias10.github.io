@@ -139,20 +139,17 @@ export const es = {
       { name: 'Sistemas', items: ['linux', 'debian'] },
     ],
   },
-  experience: [
-    {
-      role: 'Ingeniero de software',
-      company: 'Seresco · Jornada completa',
-      period: 'sept. de 2025 – actualidad',
-      location: 'Oviedo, Principado de Asturias, España · Híbrido',
-    },
-    {
-      role: 'Ingeniero de software',
-      company: 'Seresco · Contrato de formación',
-      period: 'mar. de 2025 – jul. de 2025',
-      location: 'Oviedo, Principado de Asturias, España · Híbrido',
-    },
-  ],
+  experience: {
+    company: 'Seresco',
+    location: 'Oviedo, Principado de Asturias, España · Híbrido',
+    positions: [
+      { role: 'Desarrollador web Java · Jornada completa', period: 'sept. de 2025 – actualidad' },
+      { role: 'Desarrollador web Java · Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
+    ],
+    rolesLabel: 'Funciones',
+    roles:
+      'desarrollo y despliegue de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces, en tres proyectos.',
+  },
   education: {
     institution: 'Universidad de Oviedo',
     degree: 'Grado en Ingeniería Informática del Software',

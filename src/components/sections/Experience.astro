@@ -9,15 +9,20 @@ const { locale } = Astro.props;
 const { experience } = getDictionary(locale);
 ---
 
-<ol class="flex flex-col gap-sp-4 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
-  {
-    experience.map((job) => (
-      <li class="flex flex-col gap-sp-1">
-        <h3 class="font-body text-h4 font-semibold">{job.role}</h3>
-        <p>{job.company}</p>
-        <p class="font-mono text-small">{job.period}</p>
-        <p class="font-mono text-small">{job.location}</p>
-      </li>
-    ))
-  }
-</ol>
+<div class="flex flex-col gap-sp-3 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
+  <div class="flex flex-col gap-sp-1">
+    <h3 class="font-body text-h4 font-semibold">{experience.company}</h3>
+    <p class="font-mono text-small">{experience.location}</p>
+  </div>
+  <ol class="flex flex-col gap-sp-2">
+    {
+      experience.positions.map((position) => (
+        <li class="flex flex-col">
+          <p class="font-semibold">{position.role}</p>
+          <p class="font-mono text-small">{position.period}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p><span class="font-semibold">{experience.rolesLabel}:</span> {experience.roles}</p>
+</div>
