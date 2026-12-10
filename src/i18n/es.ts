@@ -141,10 +141,11 @@ export const es = {
   },
   experience: {
     company: 'Seresco',
+    role: 'Desarrollador web Java',
     location: 'Oviedo, Principado de Asturias, España · Híbrido',
     positions: [
-      { role: 'Desarrollador web Java · Jornada completa', period: 'sept. de 2025 – actualidad' },
-      { role: 'Desarrollador web Java · Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
+      { type: 'Jornada completa', period: 'sept. de 2025 – actualidad' },
+      { type: 'Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
     ],
     rolesLabel: 'Funciones',
     roles:

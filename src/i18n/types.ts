@@ -144,11 +144,12 @@ export interface Dictionary {
   tech: {
     categories: { name: string; items: TechId[] }[];
   };
-  /** Una empresa con sus puestos, el más reciente primero. */
+  /** Una empresa, el puesto y sus etapas (tipo de contrato), la más reciente primero. */
   experience: {
     company: string;
+    role: string;
     location: string;
-    positions: { role: string; period: string }[];
+    positions: { type: string; period: string }[];
     rolesLabel: string;
     roles: string;
   };

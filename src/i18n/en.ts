@@ -141,10 +141,11 @@ export const en = {
   },
   experience: {
     company: 'Seresco',
+    role: 'Java Web Developer',
     location: 'Oviedo, Principality of Asturias, Spain · Hybrid',
     positions: [
-      { role: 'Java Web Developer · Full-time', period: 'Sep 2025 – Present' },
-      { role: 'Java Web Developer · Apprenticeship', period: 'Mar 2025 – Jul 2025' },
+      { type: 'Full-time', period: 'Sep 2025 – Present' },
+      { type: 'Apprenticeship', period: 'Mar 2025 – Jul 2025' },
     ],
     rolesLabel: 'Responsibilities',
     roles:

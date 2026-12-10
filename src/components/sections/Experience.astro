@@ -9,17 +9,20 @@ const { locale } = Astro.props;
 const { experience } = getDictionary(locale);
 ---
 
-<div class="flex flex-col gap-sp-3 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
+<div class="flex flex-col gap-sp-4 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
   <div class="flex flex-col gap-sp-1">
     <h3 class="font-body text-h4 font-semibold">{experience.company}</h3>
+    <p class="font-semibold">{experience.role}</p>
     <p class="font-mono text-small">{experience.location}</p>
   </div>
-  <ol class="flex flex-col gap-sp-2">
+  <ol class="flex flex-col gap-sp-3">
     {
       experience.positions.map((position) => (
-        <li class="flex flex-col">
-          <p class="font-semibold">{position.role}</p>
-          <p class="font-mono text-small">{position.period}</p>
+        <li class="relative flex flex-col sm:grid sm:grid-cols-[14rem_auto] sm:items-baseline sm:gap-sp-4">
+          {/* Marcador cuadrado centrado sobre el borde de 5 px de la línea de tiempo */}
+          <span aria-hidden="true" class="absolute top-[5px] -left-[34px] size-[15px] bg-ink lg:-left-[50px]" />
+          <span class="font-semibold">{position.type}</span>
+          <span class="font-mono text-small">{position.period}</span>
         </li>
       ))
     }
