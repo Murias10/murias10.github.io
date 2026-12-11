@@ -1,16 +1,36 @@
 ---
-import { getDictionary, type Locale } from '../../i18n';
+import TimelineMarker from '../ui/TimelineMarker.astro';
+import { common, getDictionary, type Locale } from '../../i18n';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const { education } = getDictionary(locale);
+const t = getDictionary(locale);
 ---
 
-<div class="flex flex-col gap-sp-1">
-  <h3 class="font-body text-h4 font-semibold">{education.degree}</h3>
-  <p>{education.school}</p>
-  <p class="font-mono text-small">{education.years}</p>
-</div>
+<ol class="flex flex-col gap-sp-6 border-l-5 border-ink pl-sp-4 lg:pl-sp-5">
+  {
+    t.education.map((study) => (
+      <li class="relative flex flex-col gap-sp-1">
+        <TimelineMarker kind="group" />
+        <h3 class="font-body text-h4 font-semibold">{study.school}</h3>
+        <p class="font-semibold">{study.degree}</p>
+        <p class="font-mono text-small">{study.period}</p>
+        <p class="mt-sp-2">
+          {study.note}
+          {study.thesis && (
+            <>
+              {' · '}
+              <a href={`#${t.sections.project.id}`} class="underline underline-offset-4 hover:text-link">
+                {study.thesis.label}: {common.project.name}
+              </a>{' '}
+              ({study.thesis.grade})
+            </>
+          )}
+        </p>
+      </li>
+    ))
+  }
+</ol>

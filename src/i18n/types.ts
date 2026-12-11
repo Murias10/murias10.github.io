@@ -150,22 +150,26 @@ export interface Dictionary {
   tech: {
     categories: { name: string; items: TechId[] }[];
   };
+  /** Empresas, la más reciente primero; cada una con su puesto y sus etapas (tipo de contrato). */
   experience: {
-    role: string;
     company: string;
-    start: string;
-    current: string;
-    description: string;
+    role: string;
+    location: string;
+    positions: { type: string; period: string }[];
     rolesLabel: string;
     roles: string;
-  };
+  }[];
+  /** Estudios, el más reciente primero (un máster futuro iría arriba). */
   education: {
     /** Nombre de la universidad (para los datos estructurados). */
     institution: string;
-    degree: string;
     school: string;
-    years: string;
-  };
+    degree: string;
+    period: string;
+    note: string;
+    /** Trabajo de fin de estudios: enlaza a la sección del proyecto. */
+    thesis?: { label: string; grade: string };
+  }[];
   notFound: {
     title: string;
     message: string;

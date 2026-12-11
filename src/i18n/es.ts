@@ -142,22 +142,30 @@ export const es = {
       { name: 'Sistemas', items: ['linux', 'debian'] },
     ],
   },
-  experience: {
-    role: 'Desarrollador Java',
-    company: 'Seresco',
-    start: 'marzo de 2025',
-    current: 'actualidad',
-    description:
-      'Desarrollo de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces.',
-    rolesLabel: 'Funciones',
-    roles: 'desarrollo y despliegue en tres proyectos',
-  },
-  education: {
-    institution: 'Universidad de Oviedo',
-    degree: 'Grado en Ingeniería Informática del Software',
-    school: 'Universidad de Oviedo · Escuela de Ingeniería Informática',
-    years: '2021 – 2026',
-  },
+  experience: [
+    {
+      company: 'Seresco',
+      role: 'Desarrollador web',
+      location: 'Oviedo, Principado de Asturias, España · Híbrido',
+      positions: [
+        { type: 'Jornada completa', period: 'sept. de 2025 – actualidad' },
+        { type: 'Contrato de formación', period: 'mar. de 2025 – jul. de 2025' },
+      ],
+      rolesLabel: 'Funciones',
+      roles:
+        'desarrollo y despliegue de aplicaciones web para la Xunta de Galicia con Java, Spring y JSF/PrimeFaces, en tres proyectos.',
+    },
+  ],
+  education: [
+    {
+      institution: 'Universidad de Oviedo',
+      school: 'Universidad de Oviedo · Escuela de Ingeniería Informática',
+      degree: 'Grado en Ingeniería Informática del Software',
+      period: '2021 – 2026',
+      note: 'Titulación cursada en inglés',
+      thesis: { label: 'TFG', grade: '9' },
+    },
+  ],
   notFound: {
     title: 'Página no encontrada',
     message: 'Esta dirección no existe o ha cambiado.',
