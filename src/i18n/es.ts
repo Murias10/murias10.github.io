@@ -69,7 +69,7 @@ export const es = {
     summary:
       'Mi TFG, encargado por la propia Escuela: una aplicación web con microservicios para planificar horarios universitarios, que sustituye a su sistema heredado basado en la edición manual de ficheros de texto.',
     role: 'Mi rol: análisis, diseño, desarrollo y despliegue.',
-    imageAlt: '[captura de TeachingPlanner]',
+    imageAlt: 'Calendario semanal de TeachingPlanner con los horarios de un semestre',
     imageCta: 'Ampliar captura',
     imageClose: 'Cerrar',
     imageZoomIn: 'Acercar',

@@ -1,6 +1,6 @@
 ---
 // Imagen con visor ampliado: al pulsarla se abre en una ventana modal (<dialog>) sobre la propia página.
-// La ventana mantiene su tamaño: los botones + y − hacen zoom solo sobre la imagen, que se recorre con el desplazamiento.
+// La ventana mantiene su tamaño: los botones + y − hacen zoom solo sobre la imagen, que se recorre arrastrándola o con el desplazamiento.
 // Sin JavaScript, el enlace abre el fichero en una pestaña nueva.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -8,6 +8,8 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   image: ImageMetadata;
   alt: string;
+  /** Título de la barra superior del visor. */
+  title: string;
   /** Texto del enlace que abre el visor. */
   openLabel: string;
   closeLabel: string;
@@ -16,7 +18,7 @@ interface Props {
   class?: string;
 }
 
-const { image, alt, openLabel, closeLabel, zoomInLabel, zoomOutLabel, class: className } = Astro.props;
+const { image, alt, title, openLabel, closeLabel, zoomInLabel, zoomOutLabel, class: className } = Astro.props;
 
 const toolbarButton =
   'min-h-11 border-3 border-ink bg-paper px-sp-3 font-body text-small uppercase tracking-button hover:bg-ink hover:text-paper';
@@ -48,11 +50,13 @@ const toolbarButton =
   </figure>
 
   <dialog
-    aria-label={alt}
+    aria-label={title}
     data-viewer-dialog
-    class="m-auto max-h-[95dvh] w-[min(95vw,64rem)] flex-col border-5 border-ink bg-paper p-0 open:flex backdrop:bg-ink/80"
+    style={`--ar:${image.width / image.height}`}
+    class="m-auto w-[min(95vw,90rem,calc((95dvh_-_6rem)*var(--ar)))] flex-col border-5 border-ink bg-paper p-0 open:flex backdrop:bg-ink/80"
   >
-    <div class="flex items-center justify-end gap-sp-2 border-b-3 border-ink p-sp-1">
+    <div class="flex items-center gap-sp-2 border-b-3 border-ink p-sp-1">
+      <span class="mr-auto truncate pl-sp-1 font-headline text-small uppercase tracking-chip">{title}</span>
       <button type="button" data-viewer-out aria-label={zoomOutLabel} class={`${toolbarButton} w-11 px-0 disabled:cursor-not-allowed disabled:border-line-disabled disabled:text-muted disabled:hover:bg-paper`}>−</button>
       <button type="button" data-viewer-in aria-label={zoomInLabel} class={`${toolbarButton} w-11 px-0 disabled:cursor-not-allowed disabled:border-line-disabled disabled:text-muted disabled:hover:bg-paper`}>+</button>
       <button type="button" data-viewer-close class={toolbarButton}>{closeLabel}</button>
@@ -64,8 +68,9 @@ const toolbarButton =
         width={image.width}
         loading="lazy"
         data-viewer-image
-        class="block h-auto max-w-none"
+        class="block h-auto max-w-none select-none"
         style="width:100%"
+        draggable="false"
       />
     </div>
   </dialog>
@@ -73,7 +78,7 @@ const toolbarButton =
 
 <script>
   // Niveles de zoom sobre la imagen; la ventana no cambia de tamaño.
-  const levels = [1, 1.5, 2, 3];
+  const levels = [1, 1.25, 1.5, 2];
 
   document.querySelectorAll<HTMLElement>('[data-viewer]').forEach((root) => {
     const dialog = root.querySelector<HTMLDialogElement>('[data-viewer-dialog]');
@@ -93,6 +98,7 @@ const toolbarButton =
       image.style.width = `${levels[level] * 100}%`;
       scroller.scrollLeft = cx * scroller.scrollWidth - scroller.clientWidth / 2;
       scroller.scrollTop = cy * scroller.scrollHeight - scroller.clientHeight / 2;
+      image.style.cursor = level === 0 ? '' : 'grab';
       zoomOut.disabled = level === 0;
       zoomIn.disabled = level === levels.length - 1;
     };
@@ -109,9 +115,31 @@ const toolbarButton =
     zoomOut.addEventListener('click', () => setLevel(level - 1));
     root.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
 
-    // Pulsar fuera de la ventana (en el fondo oscuro) la cierra.
+    // Arrastrar la imagen con el ratón la desplaza (con la captura, el soltar fuera de la ventana no cierra).
+    let drag: { x: number; y: number; left: number; top: number } | undefined;
+    image.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || level === 0) return;
+      drag = { x: event.clientX, y: event.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
+      image.setPointerCapture(event.pointerId);
+      image.style.cursor = 'grabbing';
+    });
+    image.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      scroller.scrollLeft = drag.left - (event.clientX - drag.x);
+      scroller.scrollTop = drag.top - (event.clientY - drag.y);
+    });
+    const endDrag = () => {
+      drag = undefined;
+      if (level > 0) image.style.cursor = 'grab';
+    };
+    image.addEventListener('pointerup', endDrag);
+    image.addEventListener('pointercancel', endDrag);
+
+    // Pulsar fuera de la ventana (en el fondo oscuro) la cierra; si el clic empezó dentro (p. ej. en la barra de desplazamiento), no.
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (event) => (pressedOutside = event.target === dialog));
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
+      if (pressedOutside && event.target === dialog) dialog.close();
     });
   });
 </script>

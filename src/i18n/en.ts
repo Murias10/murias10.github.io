@@ -69,7 +69,7 @@ export const en = {
     summary:
       'My thesis, commissioned by the School itself: a microservices web app for planning university timetables, which replaces its legacy system based on manually editing plain-text files.',
     role: 'My role: analysis, design, development and deployment.',
-    imageAlt: '[TeachingPlanner screenshot]',
+    imageAlt: 'TeachingPlanner weekly calendar showing the timetable of a semester',
     imageCta: 'Enlarge screenshot',
     imageClose: 'Close',
     imageZoomIn: 'Zoom in',
