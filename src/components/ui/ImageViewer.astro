@@ -1,6 +1,6 @@
 ---
 // Imagen con visor ampliado: al pulsarla se abre en una ventana modal (<dialog>) sobre la propia página.
-// Dentro se ajusta a la pantalla o se ve a tamaño real con desplazamiento.
+// La ventana mantiene su tamaño: los botones + y − hacen zoom solo sobre la imagen, que se recorre con el desplazamiento.
 // Sin JavaScript, el enlace abre el fichero en una pestaña nueva.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -11,14 +11,12 @@ interface Props {
   /** Texto del enlace que abre el visor. */
   openLabel: string;
   closeLabel: string;
-  /** Botón para ver la imagen a tamaño real. */
-  actualLabel: string;
-  /** Botón para volver a ajustarla a la pantalla. */
-  fitLabel: string;
+  zoomInLabel: string;
+  zoomOutLabel: string;
   class?: string;
 }
 
-const { image, alt, openLabel, closeLabel, actualLabel, fitLabel, class: className } = Astro.props;
+const { image, alt, openLabel, closeLabel, zoomInLabel, zoomOutLabel, class: className } = Astro.props;
 
 const toolbarButton =
   'min-h-11 border-3 border-ink bg-paper px-sp-3 font-body text-small uppercase tracking-button hover:bg-ink hover:text-paper';
@@ -52,58 +50,64 @@ const toolbarButton =
   <dialog
     aria-label={alt}
     data-viewer-dialog
-    class="group m-auto max-h-[95dvh] max-w-[95vw] flex-col border-5 border-ink bg-paper p-0 open:flex backdrop:bg-ink/80"
+    class="m-auto max-h-[95dvh] w-[min(95vw,64rem)] flex-col border-5 border-ink bg-paper p-0 open:flex backdrop:bg-ink/80"
   >
     <div class="flex items-center justify-end gap-sp-2 border-b-3 border-ink p-sp-1">
-      <button
-        type="button"
-        data-viewer-zoom
-        data-actual-label={actualLabel}
-        data-fit-label={fitLabel}
-        class={toolbarButton}
-      >
-        {actualLabel}
-      </button>
+      <button type="button" data-viewer-out aria-label={zoomOutLabel} class={`${toolbarButton} w-11 px-0 disabled:cursor-not-allowed disabled:border-line-disabled disabled:text-muted disabled:hover:bg-paper`}>−</button>
+      <button type="button" data-viewer-in aria-label={zoomInLabel} class={`${toolbarButton} w-11 px-0 disabled:cursor-not-allowed disabled:border-line-disabled disabled:text-muted disabled:hover:bg-paper`}>+</button>
       <button type="button" data-viewer-close class={toolbarButton}>{closeLabel}</button>
     </div>
-    <div class="min-h-0 overflow-auto">
+    <div class="min-h-0 overflow-auto bg-sunken" style={`aspect-ratio:${image.width}/${image.height}`}>
       <Image
         src={image}
         alt={alt}
         width={image.width}
         loading="lazy"
         data-viewer-image
-        class="mx-auto block h-auto max-h-[calc(95dvh-5rem)] w-auto max-w-full cursor-zoom-in group-data-zoomed:max-h-none group-data-zoomed:max-w-none group-data-zoomed:cursor-zoom-out"
+        class="block h-auto max-w-none"
+        style="width:100%"
       />
     </div>
   </dialog>
 </div>
 
 <script>
+  // Niveles de zoom sobre la imagen; la ventana no cambia de tamaño.
+  const levels = [1, 1.5, 2, 3];
+
   document.querySelectorAll<HTMLElement>('[data-viewer]').forEach((root) => {
     const dialog = root.querySelector<HTMLDialogElement>('[data-viewer-dialog]');
-    const zoomButton = root.querySelector<HTMLButtonElement>('[data-viewer-zoom]');
+    const zoomIn = root.querySelector<HTMLButtonElement>('[data-viewer-in]');
+    const zoomOut = root.querySelector<HTMLButtonElement>('[data-viewer-out]');
     const image = root.querySelector<HTMLElement>('[data-viewer-image]');
     const scroller = image?.parentElement;
-    if (!dialog || !zoomButton || !image || !scroller) return;
+    if (!dialog || !zoomIn || !zoomOut || !image || !scroller) return;
 
-    const setZoom = (zoomed: boolean) => {
-      dialog.toggleAttribute('data-zoomed', zoomed);
-      zoomButton.textContent = (zoomed ? zoomButton.dataset.fitLabel : zoomButton.dataset.actualLabel) ?? '';
-      scroller.scrollTo(0, 0);
+    let level = 0;
+
+    // Cambia el nivel manteniendo en el centro el mismo punto de la imagen.
+    const setLevel = (next: number) => {
+      const cx = (scroller.scrollLeft + scroller.clientWidth / 2) / scroller.scrollWidth;
+      const cy = (scroller.scrollTop + scroller.clientHeight / 2) / scroller.scrollHeight;
+      level = next;
+      image.style.width = `${levels[level] * 100}%`;
+      scroller.scrollLeft = cx * scroller.scrollWidth - scroller.clientWidth / 2;
+      scroller.scrollTop = cy * scroller.scrollHeight - scroller.clientHeight / 2;
+      zoomOut.disabled = level === 0;
+      zoomIn.disabled = level === levels.length - 1;
     };
 
     root.querySelectorAll('[data-viewer-open]').forEach((link) => {
       link.addEventListener('click', (event) => {
         event.preventDefault();
-        setZoom(false);
+        setLevel(0);
         dialog.showModal();
       });
     });
 
+    zoomIn.addEventListener('click', () => setLevel(level + 1));
+    zoomOut.addEventListener('click', () => setLevel(level - 1));
     root.querySelector('[data-viewer-close]')?.addEventListener('click', () => dialog.close());
-    zoomButton.addEventListener('click', () => setZoom(!dialog.hasAttribute('data-zoomed')));
-    image.addEventListener('click', () => setZoom(!dialog.hasAttribute('data-zoomed')));
 
     // Pulsar fuera de la ventana (en el fondo oscuro) la cierra.
     dialog.addEventListener('click', (event) => {

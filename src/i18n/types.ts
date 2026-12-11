@@ -104,10 +104,8 @@ export interface Dictionary {
     /** Enlace que abre la captura ampliada. */
     imageCta: string;
     imageClose: string;
-    /** Botón del visor: ver a tamaño real. */
-    imageActual: string;
-    /** Botón del visor: ajustar a la pantalla. */
-    imageFit: string;
+    imageZoomIn: string;
+    imageZoomOut: string;
     tags: TechId[];
     demoCta: string;
     demoHref: string;
